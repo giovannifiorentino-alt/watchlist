@@ -1,0 +1,3011 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La mia watchlist</title>
+<style>
+  :root {
+    --paper: #ECE8DE;
+    --card: #F7F5EE;
+    --ink: #221E17;
+    --ink-soft: #6B6355;
+    --line: #D7D0BF;
+    --accent: #A83A2A;
+    --accent-soft: #C97561;
+    --gold: #8C6A26;
+    --gold-bright: #B4863A;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140F;
+      --card: #201C15;
+      --ink: #ECE6D8;
+      --ink-soft: #A79C86;
+      --line: #362F24;
+      --accent: #E2725C;
+      --accent-soft: #C4907E;
+      --gold: #D4AF61;
+      --gold-bright: #E8C57B;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140F;
+    --card: #201C15;
+    --ink: #ECE6D8;
+    --ink-soft: #A79C86;
+    --line: #362F24;
+    --accent: #E2725C;
+    --accent-soft: #C4907E;
+    --gold: #D4AF61;
+    --gold-bright: #E8C57B;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    background-image:
+      radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--ink) 3%, transparent) 0, transparent 45%),
+      radial-gradient(circle at 85% 75%, color-mix(in srgb, var(--ink) 3%, transparent) 0, transparent 40%);
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+  }
+
+  /* ---- Masthead ---- */
+
+  .masthead {
+    text-align: center;
+    padding-bottom: 1.75rem;
+    border-bottom: 3px double var(--line);
+  }
+
+  .masthead .kicker {
+    display: block;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead h1 {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 3.4rem);
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .masthead .dateline {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ---- Pulsanti ---- */
+
+  .pulsante {
+    display: inline-block;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--card);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .pulsante:hover { opacity: 0.85; }
+
+  .pulsante--fantasma {
+    color: var(--ink-soft);
+    background: transparent;
+    border-color: var(--line);
+  }
+
+  .barra-testata {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .salvataggio {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .avviso {
+    margin: 1.5rem 0 0;
+    padding: 0.8rem 1rem;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-left-width: 3px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---- Section headers ---- */
+
+  .section { margin-top: 3.2rem; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-head h2 {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .section-head .conteggio {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--line) 0 6px, transparent 6px 12px);
+  }
+
+  /* ---- Schede film ---- */
+
+  .ticket {
+    background: var(--card);
+    border: 1px solid var(--line);
+    margin-bottom: 1.6rem;
+  }
+
+  .ticket-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.3rem 1rem;
+  }
+
+  .ticket-title {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 1.35rem;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .genre-badge {
+    flex-shrink: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    padding: 0.2rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  .perf {
+    height: 1px;
+    background-image: repeating-linear-gradient(to right, var(--line) 0 5px, transparent 5px 10px);
+  }
+
+  .ticket-body { padding: 1rem 1.3rem 1.3rem; }
+
+  .row {
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .row:last-child { border-bottom: none; }
+  .row--stacked { flex-direction: column; gap: 0.5rem; }
+
+  .label {
+    flex-shrink: 0;
+    width: 6.2rem;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-top: 0.2rem;
+  }
+
+  .value { flex: 1; }
+  .value.unrated { color: var(--ink-soft); font-style: italic; }
+
+  .person-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .person-card {
+    margin: 0;
+    width: 4.6rem;
+    text-align: center;
+  }
+
+  .avatar {
+    display: block;
+    width: 4.6rem;
+    height: 4.6rem;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper);
+  }
+
+  .avatar--vuoto { background: var(--line); opacity: 0.4; }
+
+  .person-card figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+
+  .filmography {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---- Lista cinema ---- */
+
+  .cinema {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cinema li {
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+  }
+
+  .cinema a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  .cinema a:hover { border-bottom-color: var(--accent); }
+
+  .cinema .km {
+    color: var(--ink-soft);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.75rem;
+    margin-left: 0.4rem;
+  }
+
+  .cinema-resto {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.85rem;
+  }
+
+  .cinema-nota {
+    margin: 0;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  .cinema-nota a {
+    color: var(--accent);
+    text-decoration: none;
+    font-style: normal;
+  }
+
+  .cinema .novita {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---- Azioni sulla scheda ---- */
+
+  .azioni {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0 1.3rem 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .source {
+    margin: 0;
+    padding: 0 1.3rem 1rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .source .name { color: var(--gold); }
+
+  /* ---- Righe compatte (già visti) ---- */
+
+  .compatta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+  }
+
+  .compatta:last-child { border-bottom: none; }
+  .compatta .titolo { font-family: Georgia, "Iowan Old Style", serif; font-size: 1.05rem; }
+  .compatta .meta { color: var(--ink-soft); font-size: 0.82rem; }
+
+  .compatta .etichetta {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 0.1rem 0.4rem;
+    margin-left: auto;
+  }
+
+  .vuoto {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  /* ---- Footer ---- */
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 3px double var(--line);
+    text-align: center;
+  }
+
+  .stamp {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0;
+  }
+
+  .note {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ---- Filtro streaming ---- */
+
+  .filtri {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .filtri-riga {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .filtri .pulsante[aria-pressed="true"] {
+    color: var(--card);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .filtri .chip {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.65rem;
+  }
+
+  .filtri .chip .n {
+    margin-left: 0.35rem;
+    opacity: 0.7;
+  }
+
+  .ticket.filtrata { display: none; }
+
+  /* ---- Versione pubblica (app) e versione locale ---- */
+
+  .page.pubblica .solo-locale { display: none !important; }
+  .page:not(.pubblica) .solo-pubblica { display: none !important; }
+
+  /* ---- Telefono ---- */
+
+  @media (max-width: 560px) {
+    .page { padding: 2rem 1rem 3rem; }
+    .section { margin-top: 2.4rem; }
+    .ticket-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1rem 1rem 0.9rem; }
+    .genre-badge { white-space: normal; }
+    .ticket-body { padding: 0.9rem 1rem 1.1rem; }
+    .row { flex-direction: column; gap: 0.15rem; }
+    .label { width: auto; padding-top: 0; }
+    .azioni, .source { padding-left: 1rem; padding-right: 1rem; }
+    .section-head h2 { white-space: normal; }
+  }
+
+  [hidden] { display: none !important; }
+</style>
+
+<div class="page pubblica">
+
+  <header class="masthead">
+    <span class="kicker">Film da vedere · Skill watchlist</span>
+    <h1>La mia watchlist</h1>
+    <p class="dateline">Aggiornata il 8 dicembre 2026</p>
+    <div class="barra-testata">
+      <a class="pulsante pulsante--fantasma solo-locale" href="NewsCinema.html">← La rassegna di oggi</a>
+      <button class="pulsante pulsante--fantasma solo-locale" type="button" id="salva-ora">Salva ora</button>
+      <span class="salvataggio solo-locale" id="ultimo-salvataggio"></span>
+      <button class="pulsante pulsante--fantasma solo-pubblica" type="button" onclick="location.reload()">Aggiorna</button>
+    </div>
+  </header>
+
+  <div class="filtri" id="filtri">
+    <div class="filtri-riga" role="group" aria-label="Quali film mostrare">
+      <button class="pulsante pulsante--fantasma" type="button" data-filtro="tutti" aria-pressed="true">Tutti i film</button>
+      <button class="pulsante pulsante--fantasma" type="button" data-filtro="streaming" aria-pressed="false">Solo in streaming</button>
+    </div>
+    <div class="filtri-riga" id="filtri-piattaforme" role="group" aria-label="Piattaforma" hidden></div>
+  </div>
+
+  
+
+  <section class="section" data-sezione="in-sala">
+    <div class="section-head">
+      <h2>In sala a Roma</h2>
+      <span class="conteggio">9</span>
+      <div class="rule"></div>
+    </div>
+        <article class="ticket" data-key="succedera-questa-notte-2026" data-titolo="Succederà questa notte" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Succederà questa notte</h3>
+        <span class="genre-badge">Drammatico/Sentimentale</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Nanni Moretti" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Nanni_Moretti_Cannes_2011.jpg/500px-Nanni_Moretti_Cannes_2011.jpg">
+                <figcaption>Nanni Moretti</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Caro diario (1993), La stanza del figlio (2001), Habemus Papam (2011)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Louis Garrel" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Louis_Garrel_at_82nd_Venice_International_Film_Festival-1_%28cropped%29.jpg/500px-Louis_Garrel_at_82nd_Venice_International_Film_Festival-1_%28cropped%29.jpg">
+                <figcaption>Louis Garrel</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Jasmine Trinca" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Jasmine_Trinca-6549.jpg/500px-Jasmine_Trinca-6549.jpg">
+                <figcaption>Jasmine Trinca</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Nanni Moretti" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Nanni_Moretti_Cannes_2011.jpg/500px-Nanni_Moretti_Cannes_2011.jpg">
+                <figcaption>Nanni Moretti</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Angela Finocchiaro" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Angela_Finocchiaro_2019.png/500px-Angela_Finocchiaro_2019.png">
+                <figcaption>Angela Finocchiaro</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Matteo e Greta si incontrano, si perdono e si ritrovano nell&#x27;arco di diciassette anni: una storia d&#x27;amore in cui, come la descrive lo stesso Moretti, «una donna e un uomo si incontrano sempre nel momento sbagliato». Liberamente tratto dai racconti dello scrittore israeliano Eshkol Nevo, il film parla di desiderio, di fragilità dei legami e della voglia di avere una seconda occasione. È il film con cui Moretti è tornato in concorso a Venezia dopo 37 anni, accolto da lunghi applausi e da recensioni che lo hanno definito romantico, tenero e vitale. Il trailer è uscito il 18 novembre; in sala con 01 Distribution dal 3 dicembre.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/madison/526/ticket/?idf=22389">Madison</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/nuovo-sacher/532/ticket/?idf=22389">Nuovo Sacher</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/trianon/553/ticket/?idf=22389">Trianon</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/fce-majestic/6301/ticket/?idf=22389">FCE Majestic</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=22389">Quattro Fontane</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/the-space-cinema-moderno/558/ticket/?idf=22389">The Space Cinema Moderno</a><span class="km"></span></li>
+<li class="cinema-resto">e in altri 17 cinema</li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/succedera-questa-notte">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-11-22 — dalla rassegna di <span class="name">ComingSoon.it, Rolling Stone Italia</span></p>
+    </article>
+    <article class="ticket" data-key="club-kid-2026" data-titolo="Club Kid" data-genere="Commedia/Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Club Kid</h3>
+        <span class="genre-badge">Commedia/Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Jordan Firstman" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/JordanFirstman%283%29TIFF2026_%28cropped%29.jpg/500px-JordanFirstman%283%29TIFF2026_%28cropped%29.jpg">
+                <figcaption>Jordan Firstman</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— </p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Jordan Firstman" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/JordanFirstman%283%29TIFF2026_%28cropped%29.jpg/500px-JordanFirstman%283%29TIFF2026_%28cropped%29.jpg">
+                <figcaption>Jordan Firstman</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Cara Delevingne" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Cara_Delevingne_at_the_2026_New_York_Film_Festival_01_infobox.jpg/500px-Cara_Delevingne_at_the_2026_New_York_Film_Festival_01_infobox.jpg">
+                <figcaption>Cara Delevingne</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Diego Calva" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Diego_Calva_at_the_2026_Cannes_Film_Festival-67051.jpg/500px-Diego_Calva_at_the_2026_Cannes_Film_Festival-67051.jpg">
+                <figcaption>Diego Calva</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Kirby Howell-Baptiste</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Peter è un PR della notte newyorkese che ha trasformato le sue cattive abitudini in un mestiere e non sa mai quando è ora di tornare a casa. Una mattina si presenta Edison, una donna inglese che ricorda appena, e gli lascia Arlo, il figlio di dieci anni che lui non sapeva di avere. Firstman, all&#x27;esordio nel lungometraggio da regista, sceneggiatore e protagonista, trasforma lo spunto in un racconto di formazione tardivo, divertente e commosso: a Cannes, in Un Certain Regard, ha avuto sette minuti di applausi, e su Rotten Tomatoes è al 99% di recensioni positive.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/barberini/486/ticket/?idf=22877">Barberini</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/adriano-multisala/467/ticket/?idf=22877">Adriano Multisala</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/jolly/521/ticket/?idf=22877">Jolly</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/giulio-cesare/515/ticket/?idf=22877">Giulio Cesare</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/uci-cinemas-porta-di-roma/4997/ticket/?idf=22877">UCI Cinemas Porta di Roma</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/the-space-cinema-parco-de-medici/557/ticket/?idf=22877">The Space Cinema Parco de&#x27; Medici</a><span class="km"></span></li>
+<li class="cinema-resto">e in altri 1 cinema</li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/club-kid">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-11-22 — dalla rassegna di <span class="name">The Hollywood Reporter, Time, MYmovies</span></p>
+    </article>
+    <article class="ticket" data-key="mustang-2026" data-titolo="Mustang" data-genere="Documentario" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Mustang</h3>
+        <span class="genre-badge">Documentario</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Kasia Smutniak" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kasia_Smutniak_2018.jpg/500px-Kasia_Smutniak_2018.jpg">
+                <figcaption>Kasia Smutniak</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Mur (2023)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Kasia Smutniak" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kasia_Smutniak_2018.jpg/500px-Kasia_Smutniak_2018.jpg">
+                <figcaption>Kasia Smutniak</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Pietro Taricone" src="https://upload.wikimedia.org/wikipedia/it/thumb/7/71/Grande_fratello_-_Taricone.png/500px-Grande_fratello_-_Taricone.png">
+                <figcaption>Pietro Taricone</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Sophie Taricone</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Kunzom</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Nel 2003 Kasia Smutniak e Pietro Taricone partono per il Mustang, una regione remota del Nepal settentrionale dove le strade non esistono, e lì si promettono di tornare un giorno per fare qualcosa che protegga quella cultura. La morte di Taricone lascia la promessa in sospeso. Anni dopo la figlia Sophie ritrova le immagini di quel viaggio e, con la sua voce, ricostruisce oltre vent&#x27;anni di storia familiare, fino alla costruzione di una scuola per i bambini del Mustang. Presentato alla Festa del Cinema di Roma nella sezione Progressive Cinema, esce in sala a novembre con Fandango.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/intrastevere/520/ticket/?idf=22796">Intrastevere</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/tibur/551/ticket/?idf=22796">Tibur</a><span class="km"></span></li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/mustang-2026">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
+    </article>
+    <article class="ticket" data-key="minotaur-2026" data-titolo="Minotaur" data-genere="Drammatico/Thriller" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Minotaur</h3>
+        <span class="genre-badge">Drammatico/Thriller</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Andrey Zvyagintsev" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Andrey_Zvyagintsev_at_the_2026_Cannes_Film_Festival_winners_press_conference_%28cropped%29.jpg/500px-Andrey_Zvyagintsev_at_the_2026_Cannes_Film_Festival_winners_press_conference_%28cropped%29.jpg">
+                <figcaption>Andrey Zvyagintsev</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Il ritorno (2003), Leviathan (2014), Loveless (2017)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Anatoliy Belyy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Anatoliy_Beliy_2024.jpg/500px-Anatoliy_Beliy_2024.jpg">
+                <figcaption>Anatoliy Belyy</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Varvara Shmykova" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Varya.jpg/500px-Varya.jpg">
+                <figcaption>Varvara Shmykova</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Anton Lytvynov</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Juris Zagars</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">In una città di provincia russa Gleb è un dirigente di successo che vive con la moglie Galina e il figlio adolescente. Quando scoppia la guerra con l&#x27;Ucraina, Gleb scopre qualcosa che manda in pezzi il suo rapporto con la realtà e lo spinge verso la violenza. Il ritorno di Zvyagintsev dopo nove anni ha vinto il Grand Prix al Festival di Cannes 2026. Distribuisce Bim.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/nuovo-cinema-aquila/5031/ticket/?idf=22777">Nuovo Cinema Aquila</a><span class="km"></span></li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/minotaur">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">MYmovies</span></p>
+    </article>
+    <article class="ticket" data-key="fatherland-2026" data-titolo="Fatherland" data-genere="Drammatico" data-valutazione="4,5/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Fatherland</h3>
+        <span class="genre-badge">Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4,5/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Paweł Pawlikowski" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Pawe%C5%82_Pawlikowski_at_the_2026_Cannes_Film_Festival_1.jpg/500px-Pawe%C5%82_Pawlikowski_at_the_2026_Cannes_Film_Festival_1.jpg">
+                <figcaption>Paweł Pawlikowski</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— My Summer of Love (2004), Ida (2013), Cold War (2018)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Sandra Hüller" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Sandra_H%C3%BCller_at_Berlinale_2026-6.jpg/500px-Sandra_H%C3%BCller_at_Berlinale_2026-6.jpg">
+                <figcaption>Sandra Hüller</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Hanns Zischler" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Hanns_Zischler_Photo_Call_A_Prominent_Patient_Berlinale_2017_01.jpg/500px-Hanns_Zischler_Photo_Call_A_Prominent_Patient_Berlinale_2017_01.jpg">
+                <figcaption>Hanns Zischler</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="August Diehl" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/August_Diehl_asv2024-09.jpg/500px-August_Diehl_asv2024-09.jpg">
+                <figcaption>August Diehl</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Joanna Kulig" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Joanna_Kulig_at_Berlinale_2023_%28cropped%29.jpg/500px-Joanna_Kulig_at_Berlinale_2023_%28cropped%29.jpg">
+                <figcaption>Joanna Kulig</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">1949, in piena Guerra fredda: Thomas Mann (Hanns Zischler), premio Nobel, torna in Germania per ricevere il Premio Goethe e attraversa con la figlia Erika (Sandra Hüller) un paese in macerie, ormai diviso tra Ovest ed Est. Un road movie da camera di 82 minuti sui pochi giorni in cui padre e figlia fanno i conti con lutti privati e fratture artistiche e politiche. A Cannes 2026 è valso a Pawlikowski il premio per la miglior regia, ha il 100% su Rotten Tomatoes e 92 su Metacritic ed è il candidato della Polonia agli Oscar 2027. Dal 16 ottobre, distribuito da MUBI.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/nuovo-olimpia/531/ticket/?idf=22713">Nuovo Olimpia</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/tiziano-d-essai/552/ticket/?idf=22713">Tiziano d&#x27;Essai</a><span class="km"></span></li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/fatherland-2026">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">Cinefilos.it / Screen Daily</span></p>
+    </article>
+    <article class="ticket" data-key="dio-ride-2026" data-titolo="Dio ride" data-genere="Commedia / Storico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Dio ride</h3>
+        <span class="genre-badge">Commedia / Storico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Giovanni Veronesi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Giovanni_Veronesi.jpg/500px-Giovanni_Veronesi.jpg">
+                <figcaption>Giovanni Veronesi</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Il mio West (1998), Manuale d&#x27;amore (2005), Moschettieri del re – La penultima missione (2018)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Pierfrancesco Favino" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Pierfrancesco_Favino-64487.jpg/500px-Pierfrancesco_Favino-64487.jpg">
+                <figcaption>Pierfrancesco Favino</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Silvio Orlando" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Silvio_Orlando_FCI_Tokyo.jpg/500px-Silvio_Orlando_FCI_Tokyo.jpg">
+                <figcaption>Silvio Orlando</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Francesco Gheghi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Francesco_Gheghi-68145.jpg/500px-Francesco_Gheghi-68145.jpg">
+                <figcaption>Francesco Gheghi</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Alma Noce</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Carlo Cecchi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Toscana, metà del Seicento: frate Leopoldo (Pierfrancesco Favino) predica un Dio gioioso, con l&#x27;ironia e in volgare, e con la sua umanità cambia la vita di chi incontra, finendo in rotta di collisione con la gerarchia ecclesiastica fino a papa Innocenzo X (Carlo Cecchi). Liberamente ispirato a fatti realmente accaduti, il film parla di libertà, forza della verità e rapporto fra l&#x27;uomo e il potere. È stato il film di chiusura, fuori concorso, della Mostra di Venezia; il direttore Alberto Barbera ne ha lodato &quot;l&#x27;ironia e la leggerezza applicate a un tema tradizionalmente serio&quot;. Distribuisce PiperFilm.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/madison/526/ticket/?idf=22281">Madison</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/trianon/553/ticket/?idf=22281">Trianon</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/intrastevere/520/ticket/?idf=22281">Intrastevere</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/eurcine/508/ticket/?idf=22281">Eurcine</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/atlantic/483/ticket/?idf=22281">Atlantic</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/giulio-cesare/515/ticket/?idf=22281">Giulio Cesare</a><span class="km"></span></li>
+<li class="cinema-resto">e in altri 4 cinema</li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/dio-ride">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">La Biennale di Venezia / Quotidiano.net</span></p>
+    </article>
+    <article class="ticket" data-key="wild-horse-nine-2026" data-titolo="Wild Horse Nine" data-genere="Commedia nera / Spionaggio" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Wild Horse Nine</h3>
+        <span class="genre-badge">Commedia nera / Spionaggio</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Martin McDonagh" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Martin_McDonagh_at_83rd_Venice_International_Film_Festival-7_%28cropped%29.jpg/500px-Martin_McDonagh_at_83rd_Venice_International_Film_Festival-7_%28cropped%29.jpg">
+                <figcaption>Martin McDonagh</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— In Bruges (2008), Tre manifesti a Ebbing, Missouri (2017), Gli spiriti dell&#x27;isola (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="John Malkovich" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/John_Malkovich%2C_Berlinale_2023_%28cropped%29.jpg/500px-John_Malkovich%2C_Berlinale_2023_%28cropped%29.jpg">
+                <figcaption>John Malkovich</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Sam Rockwell" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sam_Rockwell-3953.jpg/500px-Sam_Rockwell-3953.jpg">
+                <figcaption>Sam Rockwell</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Steve Buscemi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/SteveBuscemi-byPhilipRomano.jpg/500px-SteveBuscemi-byPhilipRomano.jpg">
+                <figcaption>Steve Buscemi</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Tom Waits" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/TomWaits-byPhilipRomano3.jpg/500px-TomWaits-byPhilipRomano3.jpg">
+                <figcaption>Tom Waits</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Parker Posey" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Parker_Posey_at_83rd_Venice_International_Film_Festival-16_%28cropped%29.jpg/500px-Parker_Posey_at_83rd_Venice_International_Film_Festival-16_%28cropped%29.jpg">
+                <figcaption>Parker Posey</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Cile, 1973, poco prima del golpe contro Salvador Allende: due agenti della CIA litigano di continuo durante una missione che li porta fino all&#x27;Isola di Pasqua. Uno dei due, il Chris di John Malkovich, comincia a fare i conti con il senso di colpa per tutto quello che ha fatto. Una satira nerissima e amara sull&#x27;impossibilità della democrazia, che a Venezia è valsa a Malkovich la Coppa Volpi; esce in Italia con Disney.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/madison/526/ticket/?idf=22287">Madison</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/greenwich/517/ticket/?idf=22287">Greenwich</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/intrastevere/520/ticket/?idf=22287">Intrastevere</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22287">Farnese</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=22287">Quattro Fontane</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/tibur/551/ticket/?idf=22287">Tibur</a><span class="km"></span></li>
+<li class="cinema-resto">e in altri 9 cinema</li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/wild-horse-nine">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">ANSA / The Film Stage</span></p>
+    </article>
+    <article class="ticket" data-key="il-rumore-delle-cose-nuove-2026" data-titolo="Il rumore delle cose nuove" data-genere="Commedia / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Il rumore delle cose nuove</h3>
+        <span class="genre-badge">Commedia / Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Paolo Genovese</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Perfetti sconosciuti (2016), The Place (2017), FolleMente (2025)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Emanuela Fanelli" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Emanuela_Fanelli_at_82nd_Venice_International_Film_Festival_%28cropped%29.jpg/500px-Emanuela_Fanelli_at_82nd_Venice_International_Film_Festival_%28cropped%29.jpg">
+                <figcaption>Emanuela Fanelli</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Claudia Pandolfi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Claudia_Pandolfi_Premio_Simpatia_2015_Canale25.png/500px-Claudia_Pandolfi_Premio_Simpatia_2015_Canale25.png">
+                <figcaption>Claudia Pandolfi</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Vittoria Puccini" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Vittoria_Puccini_at_81st_Venice_International_Film_Festival_%28cropped2%29.jpg/500px-Vittoria_Puccini_at_81st_Venice_International_Film_Festival_%28cropped2%29.jpg">
+                <figcaption>Vittoria Puccini</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Stefano Accorsi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Stefano_Accorsi%2C_May_2017.jpg/500px-Stefano_Accorsi%2C_May_2017.jpg">
+                <figcaption>Stefano Accorsi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Tratto dall&#x27;omonimo romanzo scritto dallo stesso Genovese, è il film corale che aprirà la 21ª Festa del Cinema di Roma nella sezione Grand Public. Tre famiglie milanesi che per anni si sono sfiorate per strada senza conoscersi vivono tra rancori, bugie e momenti di felicità, finché un incontro imprevisto tra Viola e Andrea non manda in pezzi l&#x27;equilibrio fragile su cui si reggevano. Nel cast, oltre ai protagonisti, anche Lino Musella, Edoardo Pesce e la partecipazione di Claudio Santamaria. In sala dal 12 novembre con 01 Distribution.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/madison/526/ticket/?idf=22850">Madison</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/trianon/553/ticket/?idf=22850">Trianon</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/barberini/486/ticket/?idf=22850">Barberini</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/eurcine/508/ticket/?idf=22850">Eurcine</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/adriano-multisala/467/ticket/?idf=22850">Adriano Multisala</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/giulio-cesare/515/ticket/?idf=22850">Giulio Cesare</a><span class="km"></span></li>
+<li class="cinema-resto">e in altri 4 cinema</li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/il-rumore-delle-cose-nuove">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">ComingSoon.it / Fondazione Cinema per Roma</span></p>
+    </article>
+    <article class="ticket" data-key="fjord-2026" data-titolo="Fjord" data-genere="Drammatico / Thriller" data-valutazione="4,5/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Fjord</h3>
+        <span class="genre-badge">Drammatico / Thriller</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4,5/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Cristian Mungiu" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Cristian_Mungiu_at_82nd_Venice_International_Film_Festival_%281_of_1%29_%28cropped%29.jpg/500px-Cristian_Mungiu_at_82nd_Venice_International_Film_Festival_%281_of_1%29_%28cropped%29.jpg">
+                <figcaption>Cristian Mungiu</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— 4 mesi, 3 settimane e 2 giorni (2007), Oltre le colline (2012), Un padre, una figlia (2016)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Sebastian Stan" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Sebastian_Stan-64526.jpg/500px-Sebastian_Stan-64526.jpg">
+                <figcaption>Sebastian Stan</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Renate Reinsve" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Renate_Reinsve-9937.jpg/500px-Renate_Reinsve-9937.jpg">
+                <figcaption>Renate Reinsve</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">È uscito il trailer italiano del film che ha vinto la Palma d&#x27;Oro alla 79ª edizione di Cannes, accolto da dieci minuti di applausi. Mihai e Lisbet Gheorghiu, una coppia da anni a Bucarest, colgono l&#x27;occasione di trasferirsi in un piccolo centro sul mare in Norvegia, da cui viene la famiglia di lei. Quando i figli cominciano a frequentare quelli di una coppia norvegese-svedese nasce un&#x27;amicizia che si incrina presto su convinzioni culturali e idee di educazione opposte, finché non intervengono i servizi sociali norvegesi. Con questa vittoria Mungiu diventa il decimo regista della storia a conquistare due Palme d&#x27;Oro, dopo quella del 2007. In Italia dal 19 novembre con BIM Distribuzione.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/greenwich/517/ticket/?idf=22778">Greenwich</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/nuovo-cinema-aquila/5031/ticket/?idf=22778">Nuovo Cinema Aquila</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=22778">Quattro Fontane</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/eurcine/508/ticket/?idf=22778">Eurcine</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/eden/504/ticket/?idf=22778">Eden</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/mignon/529/ticket/?idf=22778">Mignon</a><span class="km"></span></li>
+<li class="cinema-resto">e in altri 2 cinema</li></ul>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/fjord">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">ComingSoon.it / Variety</span></p>
+    </article>
+  </section>
+
+  <section class="section" data-sezione="in-streaming">
+    <div class="section-head">
+      <h2>In streaming</h2>
+      <span class="conteggio">4</span>
+      <div class="rule"></div>
+    </div>
+        <article class="ticket" data-key="ragione-e-sentimento-2026" data-titolo="Ragione e sentimento" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="1" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Ragione e sentimento</h3>
+        <span class="genre-badge">Drammatico/Sentimentale</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Georgia Oakley</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Blue Jean (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Daisy Edgar-Jones" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Daisy_Edgar-Jones_at_the_2024_Toronto_International_Film_Festival_%28close-up%29.jpg/500px-Daisy_Edgar-Jones_at_the_2024_Toronto_International_Film_Festival_%28close-up%29.jpg">
+                <figcaption>Daisy Edgar-Jones</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Esmé Creed-Miles" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Esm%C3%A9_Creed-Miles_%28cropped%29.jpg/500px-Esm%C3%A9_Creed-Miles_%28cropped%29.jpg">
+                <figcaption>Esmé Creed-Miles</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Caitríona Balfe" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Caitr%C3%ADona_Balfe_at_the_2026_New_York_Film_Festival_%281%29_%28cropped%29.jpg/500px-Caitr%C3%ADona_Balfe_at_the_2026_New_York_Film_Festival_%281%29_%28cropped%29.jpg">
+                <figcaption>Caitríona Balfe</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="George MacKay" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/George_MacKay_at_82nd_Venice_International_Film_Festival-2_%28cropped%29.jpg/500px-George_MacKay_at_82nd_Venice_International_Film_Festival-2_%28cropped%29.jpg">
+                <figcaption>George MacKay</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Fiona Shaw" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Fiona_Shaw_at_Berlinale_2025-1.jpg/500px-Fiona_Shaw_at_Berlinale_2025-1.jpg">
+                <figcaption>Fiona Shaw</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Alla morte del padre le sorelle Dashwood, la riflessiva Elinor e l&#x27;impetuosa Marianne, perdono la casa di famiglia, che passa al fratellastro John e all&#x27;avida moglie Fanny, e si trasferiscono con la madre in un cottage nel Devonshire. Lì si intrecciano gli amori: Elinor per il timido Edward Ferrars, vincolato da una promessa segreta, Marianne per l&#x27;affascinante Willoughby, mentre il colonnello Brandon la ama in silenzio. Il nuovo adattamento del romanzo di Jane Austen, scritto da Diana Reid, mette al centro il legame tra le due sorelle più che la caccia al marito.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<ul class="cinema"><li class="novita">Novità: in streaming dal 8 dicembre</li><li><a href="https://tv.apple.com/it/movie/ragione-e-sentimento/umc.cmc.2im3cnmcte1hgfna1hkt7wnzw?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6810276404">Apple TV Store</a><span class="km">noleggio 9,99 € · acquisto 14,99 €</span></li><li><a href="https://it.chili.com/content/ragione-e-sentimento-2026/fd695633-425e-4473-81f3-78f171ae6848">CHILI</a><span class="km">noleggio 9,99 € · acquisto 14,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.d728f8e3-ed57-40f8-80e2-3748f395ddb3">Prime Video Store</a><span class="km">noleggio 9,99 € · acquisto 14,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/ragione-e-sentimento-2026">Rakuten TV</a><span class="km">noleggio 9,99 € · acquisto 14,99 €</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">Movieplayer.it / TheWrap</span></p>
+    </article>
+    <article class="ticket" data-key="quasimodo-l-anima-di-parigi-2026" data-titolo="Quasimodo, l&#x27;anima di Parigi" data-genere="Drammatico / Storico" data-valutazione="Non ancora recensito" data-streaming="1" data-piattaforme="Netflix">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Quasimodo, l&#x27;anima di Parigi</h3>
+        <span class="genre-badge">Drammatico / Storico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Jean-François Richet</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Assalto al distretto 13 (2005), Nemico pubblico n. 1 (2008), L&#x27;imperatore di Parigi (2018)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Vincent Cassel" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Vincent_Cassel_Cannes_2018.jpg/500px-Vincent_Cassel_Cannes_2018.jpg">
+                <figcaption>Vincent Cassel</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Karim Leklou" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Karim_Leklou_Cabourg_2018.jpg/500px-Karim_Leklou_Cabourg_2018.jpg">
+                <figcaption>Karim Leklou</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Daphné Patakia" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Daphn%C3%A9_Patakia.jpg/500px-Daphn%C3%A9_Patakia.jpg">
+                <figcaption>Daphné Patakia</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Netflix ha diffuso le prime immagini del kolossal francese che non rifà il romanzo di Victor Hugo, ma va a cercare l&#x27;uomo che potrebbe averlo ispirato. Il film è ambientato nel 1830, un anno prima che Hugo pubblicasse Notre-Dame de Paris, e indaga la figura reale dietro il campanaro gobbo. Vincent Cassel, reso irriconoscibile dal trucco prostetico, presta corpo e volto al protagonista, accanto a Karim Leklou, Daphné Patakia e Vincent Voisin. È la terza collaborazione tra Cassel e il regista Jean-François Richet dopo Mesrine e L&#x27;imperatore di Parigi. Arriva in streaming il 27 novembre.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<ul class="cinema"><li><a href="https://www.netflix.com/title/82013434">Netflix</a><span class="km">abbonamento</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
+    </article>
+    <article class="ticket" data-key="the-social-reckoning-2026" data-titolo="The Social Reckoning" data-genere="Drammatico / Biografico" data-valutazione="Non ancora recensito" data-streaming="1" data-piattaforme="Apple TV Store|Prime Video Store|Rakuten TV">
+      <div class="ticket-head">
+        <h3 class="ticket-title">The Social Reckoning</h3>
+        <span class="genre-badge">Drammatico / Biografico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Aaron Sorkin" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Aaron_Sorkin_at_PaleyFest_2013.jpg/500px-Aaron_Sorkin_at_PaleyFest_2013.jpg">
+                <figcaption>Aaron Sorkin</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Molly&#x27;s Game (2017), Il processo ai Chicago 7 (2020), A proposito dei Ricardo (2021)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Jeremy Strong" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Jeremy_Strong_Springsteen-48.jpg/500px-Jeremy_Strong_Springsteen-48.jpg">
+                <figcaption>Jeremy Strong</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Mikey Madison" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Mikey_Madison_at_the_2024_New_York_Film_Festival_2_%28cropped_4%29.jpg/500px-Mikey_Madison_at_the_2024_New_York_Film_Festival_2_%28cropped_4%29.jpg">
+                <figcaption>Mikey Madison</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Bill Burr" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Bill_Burr_by_Gage_Skidmore.jpg/500px-Bill_Burr_by_Gage_Skidmore.jpg">
+                <figcaption>Bill Burr</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Betty Gilpin" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Betty_Gilpin_by_Gage_Skidmore.jpg/500px-Betty_Gilpin_by_Gage_Skidmore.jpg">
+                <figcaption>Betty Gilpin</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Quindici anni dopo The Social Network, Aaron Sorkin torna su Facebook mettendosi però dall&#x27;altra parte della scrivania: al centro c&#x27;è Frances Haugen, la product manager che nel 2021 consegnò al Wall Street Journal migliaia di documenti interni da cui nacque l&#x27;inchiesta “The Facebook Files”. Mikey Madison, premio Oscar per Anora, interpreta la whistleblower; Jeremy Strong è un Mark Zuckerberg ormai lontanissimo dal ragazzo di Harvard del primo film. Sorkin firma regia e sceneggiatura, e costruisce il film come una resa dei conti processuale più che come un sequel vero e proprio. In sala in Italia dall&#x27;8 ottobre.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<ul class="cinema"><li><a href="https://tv.apple.com/it/movie/the-social-il-prezzo-della-verita/umc.cmc.3uu9iew3x8nwhhhukira0m44b?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6817542115">Apple TV Store</a><span class="km">noleggio 9,99 € · acquisto 14,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.997b49dc-7534-4153-891f-a93659e454dc">Prime Video Store</a><span class="km">noleggio 9,99 € · acquisto 14,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/the-social-il-prezzo-della-verita">Rakuten TV</a><span class="km">noleggio 9,99 € · acquisto 14,99 €</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">Deadline / MYmovies.it</span></p>
+    </article>
+    <article class="ticket" data-key="verity-2026" data-titolo="Verity" data-genere="Thriller/Drammatico" data-valutazione="Non ancora recensito" data-streaming="1" data-piattaforme="MGM Plus Amazon Channel|Apple TV Store|CHILI|Rakuten TV|Prime Video Store">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Verity</h3>
+        <span class="genre-badge">Thriller/Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Michael Showalter" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Michael_Showalter_May_2015_crop.jpg/500px-Michael_Showalter_May_2015_crop.jpg">
+                <figcaption>Michael Showalter</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— The Big Sick (2017), Gli occhi di Tammy Faye (2021), Spoiler Alert (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Anne Hathaway" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Anne_Hathaway-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194764955_%28cropped%29.jpg/500px-Anne_Hathaway-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194764955_%28cropped%29.jpg">
+                <figcaption>Anne Hathaway</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Dakota Johnson" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/2025_Dakota_Johnson_%28cropped%29.jpg/500px-2025_Dakota_Johnson_%28cropped%29.jpg">
+                <figcaption>Dakota Johnson</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Josh Hartnett" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/TIFF-2026-BELOW-JOSH-HARTNETT-02.png/500px-TIFF-2026-BELOW-JOSH-HARTNETT-02.png">
+                <figcaption>Josh Hartnett</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Lowen Ashleigh è una scrittrice in difficoltà che accetta di trasferirsi nella remota tenuta dei Crawford per fare da ghostwriter alla celebre autrice Verity Crawford, immobilizzata dopo un incidente. Tra le carte di casa trova quelli che sembrano appunti autobiografici di Verity, confessioni torbide e distorte sul marito Jeremy e sulla loro famiglia. Da lì in poi Lowen fatica a separare la finzione dalla realtà, la manipolazione dall&#x27;attrazione, l&#x27;occasione dall&#x27;ossessione. Tratto dal bestseller di Colleen Hoover e sceneggiato da Nick Antosca, esce in Italia il 1° ottobre con Eagle Pictures e negli Stati Uniti il 2 su Amazon MGM.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<ul class="cinema"><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">MGM Plus Amazon Channel</a><span class="km">abbonamento</span></li><li><a href="https://tv.apple.com/it/movie/verity/umc.cmc.x0464dtyg3c7i761fobbe4sc?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6808034868">Apple TV Store</a><span class="km">noleggio 14,99 € · acquisto 11,99 €</span></li><li><a href="https://it.chili.com/content/verity-2026/78abd408-a678-4aaa-bb99-9c17f803a028">CHILI</a><span class="km">noleggio 14,99 € · acquisto 11,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/verity">Rakuten TV</a><span class="km">noleggio 14,99 € · acquisto 11,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">Prime Video Store</a><span class="km">acquisto 11,99 €</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-23 — dalla rassegna di <span class="name">ComingSoon / The Hollywood Reporter</span></p>
+    </article>
+  </section>
+
+  <section class="section" data-sezione="in-arrivo">
+    <div class="section-head">
+      <h2>In arrivo</h2>
+      <span class="conteggio">18</span>
+      <div class="rule"></div>
+    </div>
+        <article class="ticket" data-key="artificial-2026" data-titolo="Artificial" data-genere="Drammatico / Biografico" data-valutazione="4/5 (critica entusiasta al New York Film Festival)" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Artificial</h3>
+        <span class="genre-badge">Drammatico / Biografico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5 (critica entusiasta al New York Film Festival)</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Luca Guadagnino" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Luca_Guadagnino_at_the_2026_New_York_Film_Festival-40.jpg/500px-Luca_Guadagnino_at_the_2026_New_York_Film_Festival-40.jpg">
+                <figcaption>Luca Guadagnino</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Chiamami col tuo nome (2017), Challengers (2024), Queer (2024)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Andrew Garfield" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Andrew_Garfield_at_the_2026_New_York_Film_Festival-18.jpg/500px-Andrew_Garfield_at_the_2026_New_York_Film_Festival-18.jpg">
+                <figcaption>Andrew Garfield</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Yura Borisov" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Yura_Borisov_at_the_2026_New_York_Film_Festival-37.jpg/500px-Yura_Borisov_at_the_2026_New_York_Film_Festival-37.jpg">
+                <figcaption>Yura Borisov</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Monica Barbaro" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Monica_Barbaro.jpg/500px-Monica_Barbaro.jpg">
+                <figcaption>Monica Barbaro</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Ike Barinholtz" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Ike_Barinholtz_at_the_2026_New_York_Film_Festival-32_%28cropped%29.jpg/500px-Ike_Barinholtz_at_the_2026_New_York_Film_Festival-32_%28cropped%29.jpg">
+                <figcaption>Ike Barinholtz</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Il film di Guadagnino su OpenAI e sulla corsa all&#x27;intelligenza artificiale: Andrew Garfield è Sam Altman, Yura Borisov è Ilya Sutskever, Monica Barbaro è Mira Murati e Ike Barinholtz è Elon Musk. Dopo l&#x27;abbandono di Amazon MGM i diritti sono passati a Neon, che lo porta in un numero limitato di sale americane il 25 dicembre e lo allarga a gennaio. Un nuovo trailer è uscito il 18 novembre; la data italiana non è ancora annunciata.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">In uscita il 2026-12-25</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/artificial">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-12-02 — dalla rassegna di <span class="name">TheWrap / Screen Daily / JoBlo</span></p>
+    </article>
+    <article class="ticket" data-key="i-swear-e-piu-forte-di-me-2026" data-titolo="I Swear – È più forte di me" data-genere="Biografico / Drammatico / Commedia" data-valutazione="4/5 (97% su Rotten Tomatoes; Robert Aramayo premiato con il BAFTA come miglior attore)" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">I Swear – È più forte di me</h3>
+        <span class="genre-badge">Biografico / Drammatico / Commedia</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5 (97% su Rotten Tomatoes; Robert Aramayo premiato con il BAFTA come miglior attore)</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Kirk Jones" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Kirk_Jones_2012_Shankbone_2.JPG/500px-Kirk_Jones_2012_Shankbone_2.JPG">
+                <figcaption>Kirk Jones</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Svegliati Ned (1998), Nanny McPhee – Tata Matilda (2005), Stanno tutti bene – Everybody&#x27;s Fine (2009)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Robert Aramayo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Robert_Aramayo_at_TIFF_2025_%28cropped%29.jpg/500px-Robert_Aramayo_at_TIFF_2025_%28cropped%29.jpg">
+                <figcaption>Robert Aramayo</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Shirley Henderson" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Shirley_Henderson_2.jpg/500px-Shirley_Henderson_2.jpg">
+                <figcaption>Shirley Henderson</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Maxine Peake" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/MaxinePeak_2015.JPG/500px-MaxinePeak_2015.JPG">
+                <figcaption>Maxine Peake</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Peter Mullan" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/PeterMullan.JPG/500px-PeterMullan.JPG">
+                <figcaption>Peter Mullan</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">La storia vera di John Davidson, ragazzo scozzese a cui da adolescente viene diagnosticata la sindrome di Tourette, in una piccola città dove i suoi tic vengono scambiati per maleducazione e provocazione. Tra incomprensioni, una famiglia messa a dura prova e poche persone disposte a dargli fiducia, John trova la strada per diventare adulto e autonomo. Col tempo diventa uno degli attivisti più noti del Regno Unito per far conoscere la malattia. La critica lo ha accolto molto bene soprattutto per l&#x27;interpretazione di Robert Aramayo; più di una recensione lo trova però un po&#x27; sentimentale. Distribuisce Fandango.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">In uscita il 2026-12-09</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/i-swear">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-12-02 — dalla rassegna di <span class="name">4Pareteita / Rotten Tomatoes / Film Threat</span></p>
+    </article>
+    <article class="ticket" data-key="nella-gioia-e-nel-dolore-2026" data-titolo="Nella gioia e nel dolore" data-genere="Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Nella gioia e nel dolore</h3>
+        <span class="genre-badge">Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Ferzan Özpetek" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Ferzan_%C3%96zpetek.jpg/500px-Ferzan_%C3%96zpetek.jpg">
+                <figcaption>Ferzan Özpetek</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Le fate ignoranti (2001), La finestra di fronte (2003), Diamanti (2024)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Vanessa Scalera</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Sabrina Ferilli" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Sabrina_Ferilli_at_the_David_di_Donatello%2C_2022_15_%28cropped%29.jpg/500px-Sabrina_Ferilli_at_the_David_di_Donatello%2C_2022_15_%28cropped%29.jpg">
+                <figcaption>Sabrina Ferilli</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Luca Argentero" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Luca_Argentero_2017.jpg/500px-Luca_Argentero_2017.jpg">
+                <figcaption>Luca Argentero</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Miguel Ángel Silvestre" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Malaga_Film_Festival_2025_-_Miguel_%C3%81ngel_Silvestre-2_%28cropped%29.jpg/500px-Malaga_Film_Festival_2025_-_Miguel_%C3%81ngel_Silvestre-2_%28cropped%29.jpg">
+                <figcaption>Miguel Ángel Silvestre</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Geppi Cucciari</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Adriana Parigi è una diva del cinema amata dal pubblico e circondata da un gruppo di amici a cui è legatissima, con un matrimonio che nel tempo si è trasformato e un amore nascosto, passionale, che non ha mai vissuto fino in fondo. Proprio mentre la carriera tocca l&#x27;apice, la sua vita comincia lentamente a sgretolarsi, e lei e chi le sta vicino devono fare i conti con sé stessi tra felicità, nostalgia e dolore. È il primo film di Özpetek con Sabrina Ferilli; nel cast anche Mara Venier, Milena Vukotic e Amanda Lear in amichevole partecipazione.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">In uscita il 2026-12-17</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/nella-gioia-e-nel-dolore">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-11-22 — dalla rassegna di <span class="name">ComingSoon.it, Cinefily</span></p>
+    </article>
+    <article class="ticket" data-key="elsinore-2027" data-titolo="Elsinore" data-genere="Biografico/Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Elsinore</h3>
+        <span class="genre-badge">Biografico/Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Simon Stone</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— The Daughter (2015), La nave sepolta (2021)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Andrew Scott" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Andrew_Scott%2C_BlueMoonBFILFF161025-72_%2854875258361%29_%28cropped%29.jpg/500px-Andrew_Scott%2C_BlueMoonBFILFF161025-72_%2854875258361%29_%28cropped%29.jpg">
+                <figcaption>Andrew Scott</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Olivia Colman" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Olivia_Colman_2022_%28cropped_%29.jpg/500px-Olivia_Colman_2022_%28cropped_%29.jpg">
+                <figcaption>Olivia Colman</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Billie Piper" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Billie_Piper_-_Los_Angeles_Comic_Con_2025.jpg/500px-Billie_Piper_-_Los_Angeles_Comic_Con_2025.jpg">
+                <figcaption>Billie Piper</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Johnny Flynn" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Johnny_Flynn_TIFF_2026_%28cropped%29.jpg/500px-Johnny_Flynn_TIFF_2026_%28cropped%29.jpg">
+                <figcaption>Johnny Flynn</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Autunno 1989: l&#x27;attore scozzese Ian Charleson, il volto di Momenti di gloria, ottiene il ruolo di Amleto al National Theatre di Londra mentre è già gravemente malato di AIDS. La sua dottoressa gli vieta un ruolo così faticoso, ma lui decide di andare in scena lo stesso, «meglio morire da Amleto che di AIDS», e regge 24 repliche prima di doversi fermare. Presentato alla Festa del Cinema di Roma dopo il premio del pubblico a Toronto, con Andrew Scott già indicato tra i candidati all&#x27;Oscar come miglior attore. In Italia esce a gennaio 2027 con Lucky Red, che lo ha coprodotto.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">In uscita il 2027-01-28</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/elsinore">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">Il Fatto Quotidiano</span></p>
+    </article>
+    <article class="ticket" data-key="caro-mondo-crudele-2026" data-titolo="Caro mondo crudele" data-genere="Commedia drammatica/Animazione" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Caro mondo crudele</h3>
+        <span class="genre-badge">Commedia drammatica/Animazione</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Niccolò Falsetti e Francesco Turbanti</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Margini (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Aurora Malianni</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Leonardo Baldoni</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Tara Trocchia</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Petra Valentini</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Francesco Turbanti" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Francesco_Turbanti_2024.jpg/500px-Francesco_Turbanti_2024.jpg">
+                <figcaption>Francesco Turbanti</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Albinia, Maremma toscana, 1999. Giovanna ha dodici anni, ha perso il padre due anni prima e lo ha trasformato nella sua testa in un personaggio animato, mentre alle medie deve vedersela con i bulli. Quando il suo migliore amico Mirko sparisce nel nulla, esce dal guscio e trova un&#x27;amica inattesa nella compagna di classe Ludovica. Le sequenze animate portano il segno di Zerocalcare, che firma il concept e il disegno dei personaggi; il film è stato presentato alla Festa del Cinema di Roma.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/caro-mondo-crudele">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">ANSA</span></p>
+    </article>
+    <article class="ticket" data-key="nel-silenzio-delle-stanze-2026" data-titolo="Nel silenzio delle stanze" data-genere="Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Nel silenzio delle stanze</h3>
+        <span class="genre-badge">Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Jérôme Bonnell</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Il tempo dell&#x27;avventura (2013), À trois on y va (2015), Chère Léa (2021)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Swann Arlaud" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Swann_Arlaud_Cabourg_2019.jpg/500px-Swann_Arlaud_Cabourg_2019.jpg">
+                <figcaption>Swann Arlaud</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Louise Chevillotte" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Louise_Chevillotte_C%C3%A9sar_2018.jpg/500px-Louise_Chevillotte_C%C3%A9sar_2018.jpg">
+                <figcaption>Louise Chevillotte</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Galatéa Bellugi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Galatea_Bellugi.jpg/500px-Galatea_Bellugi.jpg">
+                <figcaption>Galatéa Bellugi</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Emmanuelle Devos" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Emmanuelle_Devos_2013_2.jpg/500px-Emmanuelle_Devos_2013_2.jpg">
+                <figcaption>Emmanuelle Devos</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Normandia, 1908. Victoire è sposata con il notaio André e ha rinunciato al suo talento per la musica. André, dominato dalla madre, ha una relazione con la domestica Céleste, che resta incinta, e propone alla moglie di crescere il bambino insieme. Tra le due donne nasce un&#x27;alleanza inattesa, che sfida le convenzioni dell&#x27;epoca. Titolo originale La Condition; distribuisce Officine Ubu.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/nel-silenzio-delle-stanze">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">MYmovies</span></p>
+    </article>
+    <article class="ticket" data-key="l-uomo-giusto-2026" data-titolo="L&#x27;uomo giusto" data-genere="Thriller / Noir" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">L&#x27;uomo giusto</h3>
+        <span class="genre-badge">Thriller / Noir</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Sergio Rubini" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Il_regista_Rubini_Sergio.jpg/500px-Il_regista_Rubini_Sergio.jpg">
+                <figcaption>Sergio Rubini</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— La stazione (1990), L&#x27;anima gemella (2002), I fratelli De Filippo (2021)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Claudio Santamaria" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Claudio_Santamaria_2015.jpg/500px-Claudio_Santamaria_2015.jpg">
+                <figcaption>Claudio Santamaria</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Miriam Leone" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Miriam_Leone_cropped.jpg/500px-Miriam_Leone_cropped.jpg">
+                <figcaption>Miriam Leone</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Fabrizio Gifuni" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Fabrizio_Gifuni_%28cropped%29.jpg/500px-Fabrizio_Gifuni_%28cropped%29.jpg">
+                <figcaption>Fabrizio Gifuni</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Valentina Cervi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Valentina_Cervi_Venice_2012.jpg/500px-Valentina_Cervi_Venice_2012.jpg">
+                <figcaption>Valentina Cervi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Bernie (Claudio Santamaria), quarantenne colto e in piena crisi, ritrova Greta (Miriam Leone), la collega d&#x27;università di cui era segretamente innamorato, oggi sposata con lo stimato dottor Rivoli (Fabrizio Gifuni), noto per il suo impegno umanitario. Ospitato nel loro attico per rimettersi in sesto, Bernie scopre che Rivoli è perseguitato da un&#x27;ombra del passato che ne minaccia la vita, e nel tentativo di aiutare la coppia viene risucchiato in una spirale di segreti che mette in discussione i suoi principi. Il set è stato blindato e Rubini avrebbe girato più versioni del finale, senza che cast e troupe conoscessero quella definitiva. Distribuisce Eagle Pictures.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non trovato su JustWatch</p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">Cinefilos.it / Sky TG24</span></p>
+    </article>
+    <article class="ticket" data-key="la-citta-dei-vivi-2026" data-titolo="La città dei vivi" data-genere="Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">La città dei vivi</h3>
+        <span class="genre-badge">Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Edoardo Gabbriellini" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Edoardo_Gabbriellini.jpg/500px-Edoardo_Gabbriellini.jpg">
+                <figcaption>Edoardo Gabbriellini</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— B.B. e il cormorano (2003), Padroni di casa (2012)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Valerio Mastandrea" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Valerio_Mastandrea.jpg/500px-Valerio_Mastandrea.jpg">
+                <figcaption>Valerio Mastandrea</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Emanuele Maria Di Stefano</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Gaia Merlonghi</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Roberta Mattei</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Luca ha ventitré anni, una famiglia adottiva che lo ama, degli amici tra periferia e centro di Roma e una fidanzata. Sta cercando la sua strada, in quell&#x27;età in cui tutto sembra ancora possibile e già perduto insieme. Una notte, dopo un incontro apparentemente casuale, la sua vita si spezza contro una violenza cieca e insensata. Liberamente tratto dal romanzo di Nicola Lagioia sull&#x27;omicidio di Luca Varani, il film è passato in concorso a Orizzonti a Venezia 83 e la critica lo ha accolto come un&#x27;opera matura e sobria che avrebbe meritato il concorso principale.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/la-citta-dei-vivi">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">Il Fatto Quotidiano / MYmovies</span></p>
+    </article>
+    <article class="ticket" data-key="digger-2026" data-titolo="Digger" data-genere="Commedia / Drammatico" data-valutazione="3/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Digger</h3>
+        <span class="genre-badge">Commedia / Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">3/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Alejandro González Iñárritu" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/MKr386809_Alejandro_Gonz%C3%A1lez_I%C3%B1%C3%A1rritu_%28Amores_Perros%2C_Cannes_2025%29.jpg/500px-MKr386809_Alejandro_Gonz%C3%A1lez_I%C3%B1%C3%A1rritu_%28Amores_Perros%2C_Cannes_2025%29.jpg">
+                <figcaption>Alejandro González Iñárritu</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Birdman (2014), Revenant – Redivivo (2015), Bardo (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Tom Cruise" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/500px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg">
+                <figcaption>Tom Cruise</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Sandra Hüller" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Sandra_H%C3%BCller_at_Berlinale_2026-6.jpg/500px-Sandra_H%C3%BCller_at_Berlinale_2026-6.jpg">
+                <figcaption>Sandra Hüller</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="John Goodman" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/John_Goodman_%2830383991304%29_%28cropped%29.jpg/500px-John_Goodman_%2830383991304%29_%28cropped%29.jpg">
+                <figcaption>John Goodman</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Jesse Plemons" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Plemons_at_London_Bugonia_Premiere.jpg/500px-Plemons_at_London_Bugonia_Premiere.jpg">
+                <figcaption>Jesse Plemons</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Riz Ahmed" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Riz_Ahmed-7658_%28cropped%29.jpg/500px-Riz_Ahmed-7658_%28cropped%29.jpg">
+                <figcaption>Riz Ahmed</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Tom Cruise, irriconoscibile sotto trucco e protesi, è un magnate del petrolio la cui trivellazione in Groenlandia stacca una piattaforma di ghiaccio da un ghiacciaio e innesca un disastro planetario. Da lì parte la sua corsa forsennata a dimostrare al mondo di essere il salvatore dell&#x27;umanità, prima che la catastrofe che ha provocato si porti via tutto. Iñárritu la chiama &quot;una commedia di proporzioni catastrofiche&quot; e la firma con gli stessi sceneggiatori di Birdman. Le prime proiezioni a New York e Los Angeles hanno spaccato la critica: chi parla di capolavoro audace, chi di clamoroso passo falso, ma quasi tutti indicano la prova di Cruise come la più interessante da anni.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/untitled-alejandro-g-inarritu-film">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">Variety / IndieWire / The Hollywood Reporter</span></p>
+    </article>
+    <article class="ticket" data-key="je-so-pazzo-2026" data-titolo="Je so&#x27; pazzo" data-genere="Biografico / Musicale / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Je so&#x27; pazzo</h3>
+        <span class="genre-badge">Biografico / Musicale / Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Nicola Prosatore" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Nicola_Prosatore_D%C3%A9luge_2023.png/500px-Nicola_Prosatore_D%C3%A9luge_2023.png">
+                <figcaption>Nicola Prosatore</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Innamorati di me (2017), Piano piano (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Massimiliano Caiazzo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Massimiliano_Caiazzo_Trailer_Film_%26_serie_tv_2023.png/500px-Massimiliano_Caiazzo_Trailer_Film_%26_serie_tv_2023.png">
+                <figcaption>Massimiliano Caiazzo</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Mariasole Pollio" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Mariasole_Pollio_D%C3%A9luge.jpg/500px-Mariasole_Pollio_D%C3%A9luge.jpg">
+                <figcaption>Mariasole Pollio</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Antonia Truppo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_%2829%29.jpg/500px-Flickr_-_nicogenin_-_66%C3%A8me_Festival_de_Venise_%28Mostra%29_%2829%29.jpg">
+                <figcaption>Antonia Truppo</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Giovanni Ludeno</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Il film ripercorre la vita di Pino Daniele, anima ribelle cresciuta nei vicoli di Napoli, che ha rivoluzionato la musica italiana fondendo blues, jazz e tradizione partenopea. Si parte dagli anni difficili dell&#x27;infanzia e si arriva allo storico concerto del 1981 davanti a oltre duecentomila persone. Massimiliano Caiazzo presta il volto al cantautore in un ritratto liberamente tratto dal libro biografico scritto dal figlio Alessandro Daniele. Prima dell&#x27;uscita in sala il film passa alla Festa del Cinema di Roma, nella sezione Grand Public.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/je-so-pazzo-2026">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">Sky TG24 / CinemaItaliano.info</span></p>
+    </article>
+    <article class="ticket" data-key="klara-e-il-sole-2026" data-titolo="Klara e il sole" data-genere="Fantascienza / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Klara e il sole</h3>
+        <span class="genre-badge">Fantascienza / Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Taika Waititi" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Taika_Waititi_at_Venice_Film_Festival_2026-4.jpg/500px-Taika_Waititi_at_Venice_Film_Festival_2026-4.jpg">
+                <figcaption>Taika Waititi</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Vita da vampiro (2014), Thor: Ragnarok (2017), Jojo Rabbit (2019)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Jenna Ortega" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Jenna_Ortega-63799_%28cropped%29.jpg/500px-Jenna_Ortega-63799_%28cropped%29.jpg">
+                <figcaption>Jenna Ortega</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Amy Adams" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_%28cropped%29.jpg/500px-Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_%28cropped%29.jpg">
+                <figcaption>Amy Adams</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Natasha Lyonne" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Natasha_Lyonne_2026.jpg/500px-Natasha_Lyonne_2026.jpg">
+                <figcaption>Natasha Lyonne</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Steve Buscemi" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/SteveBuscemi-byPhilipRomano.jpg/500px-SteveBuscemi-byPhilipRomano.jpg">
+                <figcaption>Steve Buscemi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Klara è un&#x27;Amica Artificiale alimentata a energia solare che aspetta in vetrina di essere scelta da qualcuno. Viene comprata da una madre per la figlia Josie, un&#x27;adolescente afflitta da una malattia misteriosa, e nella casa dei due scopre poco alla volta l&#x27;affetto, la perdita e la paura. Con lo stupore di chi vede il mondo per la prima volta, Klara sviluppa una devozione assoluta verso la ragazza e una fede quasi religiosa nel Sole che la alimenta. Waititi adatta il romanzo di Kazuo Ishiguro immaginando un futuro distopico e senza internet; il trailer italiano ufficiale è appena uscito e il film avrà un&#x27;anteprima alla Festa del Cinema di Roma.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/klara-e-il-sole">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">ComingSoon.it / The Hollywood Reporter</span></p>
+    </article>
+    <article class="ticket" data-key="santiago-un-cammino-per-ricominciare-2026" data-titolo="Santiago – Un cammino per ricominciare" data-genere="Commedia/Drammatico" data-valutazione="3/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Santiago – Un cammino per ricominciare</h3>
+        <span class="genre-badge">Commedia/Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">3/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Yann Samuell" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Yann_Samuell_Cabourg_2013.jpg/500px-Yann_Samuell_Cabourg_2013.jpg">
+                <figcaption>Yann Samuell</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Amami se hai coraggio (2003), Ragazze nel pallone – Tutto o niente (2009), L&#x27;età dell&#x27;amore (2010)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Alexandra Lamy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Alexandra_Lamy%2C_Deauville_2014.jpg/500px-Alexandra_Lamy%2C_Deauville_2014.jpg">
+                <figcaption>Alexandra Lamy</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Julien Le Berre</figcaption>
+              </figure>
+              <figure class="person-card">
+                <span class="avatar avatar--vuoto" aria-hidden="true"></span>
+                <figcaption>Maëlle Vidou</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Éric Métayer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Eric_M%C3%A9tayer_2014.jpg/500px-Eric_M%C3%A9tayer_2014.jpg">
+                <figcaption>Éric Métayer</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Adam è un adolescente allo sbando, intrappolato in una rabbia che non sa governare. Quando un giudice gli impone di percorrere gli 800 chilometri del Cammino di Santiago per riflettere sul proprio futuro, il ragazzo parte controvoglia insieme a Fred, una donna diretta e segnata da un passato difficile che l&#x27;associazione gli affianca come accompagnatrice. Tra fatica, silenzi e scontri nasce un legame fragile ma autentico: lei cerca una forma di guarigione, lui un modo per dare un senso a quella rabbia. Titolo originale “Compostelle”, 102 minuti, tratto dal romanzo di Bernard Ollivier; la critica si è divisa tra chi lo trova sinceramente commovente e chi gli rimprovera qualche scorciatoia da feel-good movie.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/santiago-un-cammino-per-ricominciare">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-23 — dalla rassegna di <span class="name">MYmovies / Officine Ubu</span></p>
+    </article>
+    <article class="ticket" data-key="the-invite-il-piacere-e-tutto-nostro-2026" data-titolo="The Invite – Il piacere è tutto nostro" data-genere="Commedia / Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">The Invite – Il piacere è tutto nostro</h3>
+        <span class="genre-badge">Commedia / Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Olivia Wilde" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_%28cropped%29.jpg/500px-Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_%28cropped%29.jpg">
+                <figcaption>Olivia Wilde</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Booksmart (2019), Don&#x27;t Worry Darling (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Olivia Wilde" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_%28cropped%29.jpg/500px-Olivia_Wilde_at_a_photocall_at_the_79th_Locarno_Film_Festival_2026_12_%28cropped%29.jpg">
+                <figcaption>Olivia Wilde</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Seth Rogen" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Seth_Rogen_at_the_Sundance_Film_Festival_2026_%28cropped%29.jpg/500px-Seth_Rogen_at_the_Sundance_Film_Festival_2026_%28cropped%29.jpg">
+                <figcaption>Seth Rogen</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Penélope Cruz" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Penelope_Cruz_Venice_Film_Festival.jpg/500px-Penelope_Cruz_Venice_Film_Festival.jpg">
+                <figcaption>Penélope Cruz</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Edward Norton" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Ed_Norton_and_Shauna_Robertson_TIFF_2025_%28cropped%29.jpg/500px-Ed_Norton_and_Shauna_Robertson_TIFF_2025_%28cropped%29.jpg">
+                <figcaption>Edward Norton</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Angela (Olivia Wilde) e Joe (Seth Rogen) sono una coppia borghese infelice: lei chiusa in casa da anni, lui assorbito dal lavoro come insegnante di musica. Esasperati dai rumori notturni dei vicini del piano di sopra, decidono di invitarli a cena. Pína (Penélope Cruz) e Hawk (Edward Norton) sono però due bohémien che hanno costruito la loro vita sul piacere e sul rifiuto della morale borghese, e la serata prende una piega che nessuno dei quattro aveva previsto. Terza regia di Olivia Wilde, adattamento del film spagnolo &quot;Sentimental&quot;, accolto come possibile candidato agli Oscar e chiuso da un finale volutamente ambiguo.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/the-invite-il-piacere-e-tutto-nostro">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-15 — dalla rassegna di <span class="name">Variety / Sky TG24</span></p>
+    </article>
+    <article class="ticket" data-key="the-echo-chamber-2026" data-titolo="The Echo Chamber" data-genere="Drammatico / Sentimentale" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">The Echo Chamber</h3>
+        <span class="genre-badge">Drammatico / Sentimentale</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Andrea Pallaoro" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Andrea_Pallaoro_J1.jpg/500px-Andrea_Pallaoro_J1.jpg">
+                <figcaption>Andrea Pallaoro</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Medeas (2013), Hannah (2017), Monica (2022)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Luca Marinelli" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/MKr373118_Luca_Marinelli_%28Berlinale_2025%29.jpg/500px-MKr373118_Luca_Marinelli_%28Berlinale_2025%29.jpg">
+                <figcaption>Luca Marinelli</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Alicia Vikander" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Alicia_Vikander-7756.jpg/500px-Alicia_Vikander-7756.jpg">
+                <figcaption>Alicia Vikander</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Susan Sarandon" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Premios_Goya_2026_-_Susan_Sarandon_%28cropped%29.jpg/500px-Premios_Goya_2026_-_Susan_Sarandon_%28cropped%29.jpg">
+                <figcaption>Susan Sarandon</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Un produttore musicale di talento, con alle spalle una lunga storia di tossicodipendenza, viene soccorso da una fisioterapista all&#x27;apparenza mite che entra progressivamente nella sua vita. A rimetterlo in gioco è una cantante leggendaria che lo ingaggia per lavorare all&#x27;album del suo ritorno. Girato quasi interamente dentro un unico appartamento, il film nasce dall&#x27;ultima sceneggiatura scritta da Bernardo Bertolucci prima della morte, rielaborata da Ilaria Bernardini e Ludovica Rampoldi. Il risultato è un ritratto a fuoco lento su arte, dipendenza e legami che diventano possesso.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/the-echo-chamber">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-15 — dalla rassegna di <span class="name">The Hollywood Reporter / Deadline</span></p>
+    </article>
+    <article class="ticket" data-key="prima-facie-2026" data-titolo="Prima Facie" data-genere="Drammatico / Legal" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Prima Facie</h3>
+        <span class="genre-badge">Drammatico / Legal</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">Non ancora recensito</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Susanna White" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Susanna_White_%2851474%29_%28cropped%29.jpg/500px-Susanna_White_%2851474%29_%28cropped%29.jpg">
+                <figcaption>Susanna White</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Our Kind of Traitor (2016), Woman Walks Ahead (2017), Generation Kill (2008)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Cynthia Erivo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Cynthia_Erivo_-_Wicked-FYC-2_%28cropped%29.jpg/500px-Cynthia_Erivo_-_Wicked-FYC-2_%28cropped%29.jpg">
+                <figcaption>Cynthia Erivo</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Daniel Ings" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Daniel_Ings_2024.jpg/500px-Daniel_Ings_2024.jpg">
+                <figcaption>Daniel Ings</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Noma Dumezweni" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Noma_Dumezweni_at_the_2024_New_York_Film_Festival_%28cropped%29.jpg/500px-Noma_Dumezweni_at_the_2024_New_York_Film_Festival_%28cropped%29.jpg">
+                <figcaption>Noma Dumezweni</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Toheeb Jimoh" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Toheeb_Jimoh_on_March_20%2C_2023_in_the_Oval_Office_of_the_White_House_-_P20230320AS-2576_%28cropped%29.jpg/500px-Toheeb_Jimoh_on_March_20%2C_2023_in_the_Oval_Office_of_the_White_House_-_P20230320AS-2576_%28cropped%29.jpg">
+                <figcaption>Toheeb Jimoh</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Simon Russell Beale" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Simon_Russell_Beale.jpg/500px-Simon_Russell_Beale.jpg">
+                <figcaption>Simon Russell Beale</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Tessa è un&#x27;avvocata penalista londinese di successo, specializzata nella difesa di uomini accusati di violenza sessuale: conosce il sistema meglio di chiunque altro e ci crede. Quando viene violentata da un collega si ritrova dall&#x27;altro lato del banco, e la sua fede nella giustizia si sgretola pezzo per pezzo. È l&#x27;adattamento del monologo teatrale di Suzie Miller, che ne firma anche la sceneggiatura, con Cynthia Erivo protagonista e produttrice esecutiva. World premiere al TIFF il 13 settembre; coproduzione Australia-Regno Unito.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non trovato su JustWatch</p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-10 — dalla rassegna di <span class="name">Variety / Playbill</span></p>
+    </article>
+    <article class="ticket" data-key="nessun-dolore-2026" data-titolo="Nessun Dolore" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Nessun Dolore</h3>
+        <span class="genre-badge">Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">★★★★ ★ 4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Gianni Amelio" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Gianni_Amelio_at_83rd_Venice_International_Film_Festival-34_%28cropped%29.jpg/330px-Gianni_Amelio_at_83rd_Venice_International_Film_Festival-34_%28cropped%29.jpg">
+                <figcaption>Gianni Amelio</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Il ladro di bambini (1992), Così ridevano (1998, Leone d&#x27;Oro), La tenerezza (2017)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Alessandro Borghi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Alessandro_Borghi_at_Berlinale_2024.jpg/330px-Alessandro_Borghi_at_Berlinale_2024.jpg">
+                <figcaption>Alessandro Borghi</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Valeria Golino" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Valeria_Golino_at_83rd_Venice_International_Film_Festival-45_%28cropped%29.jpg/330px-Valeria_Golino_at_83rd_Venice_International_Film_Festival-45_%28cropped%29.jpg">
+                <figcaption>Valeria Golino</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Valerio Mastandrea" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Valerio_Mastandrea.jpg/330px-Valerio_Mastandrea.jpg">
+                <figcaption>Valerio Mastandrea</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">A Roma, un libraio di strada viene avvicinato da un immigrato nordafricano che gli affida un bambino: un dramma sul fenomeno migratorio e sul rapporto tra chi arriva da lontano e chi non ha casa né appartenenza. Presentato fuori concorso a Venezia 83, esce in sala il 24 settembre 2026.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/nessun-dolore">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-08 — dalla rassegna di <span class="name">Quinlan.it / Sky TG24</span></p>
+    </article>
+    <article class="ticket" data-key="silent-friend-2026" data-titolo="Silent Friend" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Silent Friend</h3>
+        <span class="genre-badge">Drammatico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">★★★★ ★ 4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Ildikó Enyedi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Ildik%C3%B3_Enyedi_at_82nd_Venice_International_Film_Festival-2_%28cropped%29.jpg/330px-Ildik%C3%B3_Enyedi_at_82nd_Venice_International_Film_Festival-2_%28cropped%29.jpg">
+                <figcaption>Ildikó Enyedi</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Corpo e anima (2017, Orso d&#x27;Oro), La storia di mia moglie (2021), Il mio ventesimo secolo (1989)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Tony Leung Chiu-wai" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Tony_Leung_as_the_President_of_the_International_Competition_Jury_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2024_%2854578353950%29.jpg/330px-Tony_Leung_as_the_President_of_the_International_Competition_Jury_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2024_%2854578353950%29.jpg">
+                <figcaption>Tony Leung Chiu-wai</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Léa Seydoux" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/L%C3%A9a_Seydoux_Cannes_2016.jpg/330px-L%C3%A9a_Seydoux_Cannes_2016.jpg">
+                <figcaption>Léa Seydoux</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Luna Wedler" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Luna_Wedler-1680_%28cropped%29.jpg/330px-Luna_Wedler-1680_%28cropped%29.jpg">
+                <figcaption>Luna Wedler</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Un ginkgo biloba secolare fa da filo conduttore a tre storie ambientate a Marburg, in Germania, in tre epoche diverse (1908, 1972, 2020), per esplorare il legame silenzioso e profondo tra esseri umani e natura.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/silent-friend">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-08 — dalla rassegna di <span class="name">The Hollywood Reporter / MYmovies.it</span></p>
+    </article>
+    <article class="ticket" data-key="palestina-36-quando-tutto-ebbe-inizio-2026" data-titolo="Palestina 36 — Quando tutto ebbe inizio" data-genere="Drammatico / Storico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Palestina 36 — Quando tutto ebbe inizio</h3>
+        <span class="genre-badge">Drammatico / Storico</span>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-body">
+        <div class="row">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Regista</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Annemarie Jacir" src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Annemarie_Jacir.jpg">
+                <figcaption>Annemarie Jacir</figcaption>
+              </figure>
+            </div>
+            <p class="filmography">— Il sale di questo mare (2008), When I Saw You (2012), Wajib - Invito al matrimonio (2017)</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cast</span>
+          <div class="value">
+            <div class="person-grid">
+              <figure class="person-card">
+                <img class="avatar" alt="Jeremy Irons" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/SDCC_2015_-_Jeremy_Irons_%2819524260758%29_%28cropped%29.jpg/500px-SDCC_2015_-_Jeremy_Irons_%2819524260758%29_%28cropped%29.jpg">
+                <figcaption>Jeremy Irons</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Hiam Abbass" src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Hiam_Abbass_Cannes_2012.jpg">
+                <figcaption>Hiam Abbass</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Liam Cunningham" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Liam_Cunningham_by_Gage_Skidmore_3.jpg/500px-Liam_Cunningham_by_Gage_Skidmore_3.jpg">
+                <figcaption>Liam Cunningham</figcaption>
+              </figure>
+              <figure class="person-card">
+                <img class="avatar" alt="Billy Howle" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Billy_Howle_2018.png">
+                <figcaption>Billy Howle</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Trama</span>
+          <span class="value">Palestina, 1936: la Grande Rivolta araba contro il dominio coloniale britannico, la prima grande insurrezione militare contro l&#x27;Impero e una delle più lunghe mai affrontate da Londra. Il film intreccia le vite di contadini, notabili e funzionari coloniali in un affresco corale — Jeremy Irons è Arthur Wauchope, l&#x27;Alto Commissario del Mandato britannico. È la coproduzione internazionale più imponente della storia del cinema palestinese, con quattordici paesi coinvolti. Ha vinto il Gran Premio a Tokyo ed è la quarta candidatura consecutiva di Annemarie Jacir come film palestinese agli Oscar.</span>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Cinema</span>
+          <div class="value">
+<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+          </div>
+        </div>
+        <div class="row row--stacked">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/palestine-36">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="azioni solo-locale">
+        <button class="pulsante" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+      <p class="source">Salvato il 2026-09-08 — dalla rassegna di <span class="name">MYmovies / Deadline</span></p>
+    </article>
+  </section>
+
+  <section class="section" data-sezione="archiviati">
+    <div class="section-head">
+      <h2>Già visti</h2>
+      <span class="conteggio">0</span>
+      <div class="rule"></div>
+    </div>
+    <div class="ticket" style="padding: 0.4rem 1.3rem;" id="lista-archiviati">
+            <p class="vuoto">Nessun film ancora archiviato</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="stamp">Watchlist aggiornata il 8 dicembre 2026</p>
+    <p class="note">I cinema arrivano da ComingSoon.it e cambiano ogni settimana: clicca il nome di un cinema per gli orari.</p>
+    <p class="note">Lo streaming arriva da JustWatch Italia, ricontrollato ogni giorno: i prezzi possono cambiare, verificali sulla piattaforma prima di noleggiare.</p>
+  </footer>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  // Lo stato dei pulsanti "Visto" / "Non mi interessa".
+  //
+  // Una pagina aperta da file:// non può scrivere su disco: può solo ricordare in localStorage
+  // e far SCARICARE un file. Quindi qui si fanno due cose insieme:
+  //   1. si applica subito l'effetto visivo (la scheda sparisce e ricompare in "Già visti"),
+  //      così il click sembra istantaneo anche se l'archivio si aggiorna solo al passaggio
+  //      successivo di watchlist.py;
+  //   2. dopo 1,5 secondi di debounce si scarica AAAA-MM-GG_Watchlist_stato.json, che è il file
+  //      che lo script va a recuperare in ~/Downloads.
+  // Stesso meccanismo della checklist di /briefing. NOTA: la prima volta il browser chiede di
+  // autorizzare i download multipli — va concesso, altrimenti lo stato resta solo visivo.
+  (function () {
+    var CHIAVE = 'watchlist-stati';
+    var ATTESA = 1500;
+    var timer = null;
+
+    function leggi() {
+      try { return JSON.parse(localStorage.getItem(CHIAVE) || '{}'); } catch (e) { return {}; }
+    }
+
+    function scrivi(stati) {
+      try { localStorage.setItem(CHIAVE, JSON.stringify(stati)); } catch (e) { /* privata, o storage pieno */ }
+    }
+
+    function etichettaDi(stato) {
+      return stato === 'visto' ? 'visto' : 'non mi interessa';
+    }
+
+    function archivia(scheda, stato) {
+      var contenitore = document.getElementById('lista-archiviati');
+      if (!contenitore) { return; }
+      var chiave = scheda.getAttribute('data-key');
+      if (contenitore.querySelector('[data-key="' + chiave + '"]')) { return; }
+      var vuoto = contenitore.querySelector('.vuoto');
+      if (vuoto) { vuoto.hidden = true; }
+
+      var riga = document.createElement('div');
+      riga.className = 'compatta';
+      riga.setAttribute('data-key', chiave);
+
+      var titolo = document.createElement('span');
+      titolo.className = 'titolo';
+      titolo.textContent = scheda.getAttribute('data-titolo') || '';
+
+      var meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = (scheda.getAttribute('data-genere') || '') + ' · '
+        + (scheda.getAttribute('data-valutazione') || '');
+
+      var badge = document.createElement('span');
+      badge.className = 'etichetta';
+      badge.textContent = etichettaDi(stato);
+
+      riga.appendChild(titolo);
+      riga.appendChild(meta);
+      riga.appendChild(badge);
+      contenitore.appendChild(riga);
+    }
+
+    function scarica() {
+      var stati = leggi();
+      var elenco = Object.keys(stati).map(function (chiave) {
+        return { key: chiave, stato: stati[chiave] };
+      });
+      if (!elenco.length) { return; }
+
+      var adesso = new Date();
+      var payload = {
+        origine: 'watchlist',
+        salvato: adesso.toISOString(),
+        stati: elenco
+      };
+      var data = adesso.getFullYear() + '-'
+        + String(adesso.getMonth() + 1).padStart(2, '0') + '-'
+        + String(adesso.getDate()).padStart(2, '0');
+
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = data + '_Watchlist_stato.json';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+      var riga = document.getElementById('ultimo-salvataggio');
+      if (riga) {
+        riga.textContent = 'stato salvato alle ' + adesso.toLocaleTimeString('it-IT');
+      }
+    }
+
+    function programma() {
+      if (timer) { clearTimeout(timer); }
+      timer = setTimeout(scarica, ATTESA);
+    }
+
+    // Al caricamento: riapplica gli stati già segnati ma non ancora versati nell'archivio.
+    // Senza questo, un reload prima del passaggio dello script farebbe ricomparire un film chiuso.
+    var stati = leggi();
+    Array.prototype.forEach.call(document.querySelectorAll('article.ticket[data-key]'), function (scheda) {
+      var stato = stati[scheda.getAttribute('data-key')];
+      if (stato === 'visto' || stato === 'scartato') {
+        scheda.hidden = true;
+        archivia(scheda, stato);
+      }
+    });
+
+    document.addEventListener('click', function (evento) {
+      var pulsante = evento.target.closest ? evento.target.closest('[data-stato]') : null;
+      if (!pulsante) { return; }
+      var scheda = pulsante.closest('article.ticket[data-key]');
+      if (!scheda) { return; }
+
+      var stato = pulsante.getAttribute('data-stato');
+      var correnti = leggi();
+      correnti[scheda.getAttribute('data-key')] = stato;
+      scrivi(correnti);
+
+      archivia(scheda, stato);
+      scheda.hidden = true;
+      programma();
+    });
+
+    var forza = document.getElementById('salva-ora');
+    if (forza) {
+      forza.addEventListener('click', function () {
+        if (timer) { clearTimeout(timer); }
+        scarica();
+      });
+    }
+  }());
+
+  // Il filtro "Solo in streaming".
+  //
+  // Mostra solo i film che oggi si vedono a casa (data-streaming="1", cioè almeno un'offerta
+  // senza data futura) e, se si sceglie una piattaforma, solo quelli disponibili lì. Vale per
+  // tutte le sezioni: un film in sala che è anche in streaming resta visibile in "In sala".
+  // "In arrivo" e "Già visti" con il filtro attivo spariscono: non hanno niente da vedere a casa.
+  // La scelta si ricorda in localStorage, così la tab appuntata la ritrova dopo il reload.
+  // Le schede escluse prendono la classe .filtrata e non l'attributo hidden, che è già usato
+  // dai pulsanti "Visto" / "Non mi interessa": i due meccanismi non si devono pestare i piedi.
+  (function () {
+    var CHIAVE = 'watchlist-filtro';
+    var box = document.getElementById('filtri-piattaforme');
+    var schede = Array.prototype.slice.call(document.querySelectorAll('article.ticket[data-key]'));
+    var sezioni = Array.prototype.slice.call(document.querySelectorAll('section[data-sezione]'));
+    var filtro = { soloStreaming: false, piattaforma: '' };
+
+    try {
+      var salvato = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+      if (salvato) {
+        filtro.soloStreaming = !!salvato.soloStreaming;
+        filtro.piattaforma = salvato.piattaforma || '';
+      }
+    } catch (e) { /* storage non disponibile: si parte da "Tutti i film" */ }
+
+    function ricorda() {
+      try { localStorage.setItem(CHIAVE, JSON.stringify(filtro)); } catch (e) { /* pazienza */ }
+    }
+
+    function piattaformeDi(scheda) {
+      return (scheda.getAttribute('data-piattaforme') || '').split('|').filter(Boolean);
+    }
+
+    function attive() {
+      // Le schede ancora da vedere: quelle chiuse con "Visto" sono hidden.
+      return schede.filter(function (s) { return !s.hidden; });
+    }
+
+    // Le sezioni ricordano il conteggio scritto dallo script, per rimetterlo a filtro spento.
+    sezioni.forEach(function (sezione) {
+      var conteggio = sezione.querySelector('.conteggio');
+      if (conteggio) { conteggio.setAttribute('data-originale', conteggio.textContent); }
+    });
+
+    function disegnaPiattaforme() {
+      var conteggi = {};
+      attive().forEach(function (s) {
+        if (s.getAttribute('data-streaming') !== '1') { return; }
+        piattaformeDi(s).forEach(function (p) { conteggi[p] = (conteggi[p] || 0) + 1; });
+      });
+      var nomi = Object.keys(conteggi).sort(function (a, b) {
+        return conteggi[b] - conteggi[a] || a.localeCompare(b, 'it');
+      });
+      if (filtro.piattaforma && nomi.indexOf(filtro.piattaforma) < 0) { filtro.piattaforma = ''; }
+
+      box.textContent = '';
+      if (nomi.length < 2) { box.hidden = true; return; }
+      [''].concat(nomi).forEach(function (nome) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'pulsante pulsante--fantasma chip';
+        chip.setAttribute('data-piattaforma', nome);
+        chip.setAttribute('aria-pressed', String(nome === filtro.piattaforma));
+        chip.textContent = nome || 'Tutte le piattaforme';
+        if (nome) {
+          var n = document.createElement('span');
+          n.className = 'n';
+          n.textContent = conteggi[nome];
+          chip.appendChild(n);
+        }
+        box.appendChild(chip);
+      });
+      box.hidden = !filtro.soloStreaming;
+    }
+
+    function passa(scheda) {
+      if (!filtro.soloStreaming) { return true; }
+      if (scheda.getAttribute('data-streaming') !== '1') { return false; }
+      return !filtro.piattaforma || piattaformeDi(scheda).indexOf(filtro.piattaforma) >= 0;
+    }
+
+    function applica() {
+      disegnaPiattaforme();
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-filtro]'), function (b) {
+        var acceso = (b.getAttribute('data-filtro') === 'streaming') === filtro.soloStreaming;
+        b.setAttribute('aria-pressed', String(acceso));
+      });
+
+      schede.forEach(function (s) { s.classList.toggle('filtrata', !passa(s)); });
+
+      sezioni.forEach(function (sezione) {
+        var nome = sezione.getAttribute('data-sezione');
+        var conteggio = sezione.querySelector('.conteggio');
+        var nota = sezione.querySelector('.vuoto-filtro');
+
+        if (!filtro.soloStreaming) {
+          sezione.hidden = false;
+          if (conteggio) { conteggio.textContent = conteggio.getAttribute('data-originale'); }
+          if (nota) { nota.hidden = true; }
+          return;
+        }
+
+        var visibili = sezione.querySelectorAll('article.ticket[data-key]:not(.filtrata):not([hidden])').length;
+        if (conteggio) { conteggio.textContent = String(visibili); }
+
+        if (nome === 'in-arrivo' || nome === 'archiviati') { sezione.hidden = true; return; }
+        if (nome === 'in-sala') { sezione.hidden = visibili === 0; return; }
+
+        // "In streaming" resta sempre: se è vuota lo dice.
+        sezione.hidden = false;
+        var giaVuota = sezione.querySelector('.vuoto:not(.vuoto-filtro)');
+        if (visibili === 0 && !giaVuota) {
+          if (!nota) {
+            nota = document.createElement('p');
+            nota.className = 'vuoto vuoto-filtro';
+            sezione.appendChild(nota);
+          }
+          nota.textContent = filtro.piattaforma
+            ? 'Nessun film della watchlist è su ' + filtro.piattaforma
+            : 'Nessun film della watchlist è in streaming in Italia';
+          nota.hidden = false;
+        } else if (nota) {
+          nota.hidden = true;
+        }
+      });
+    }
+
+    document.addEventListener('click', function (evento) {
+      if (!evento.target.closest) { return; }
+      var bottone = evento.target.closest('[data-filtro]');
+      var chip = evento.target.closest('[data-piattaforma]');
+      if (bottone) {
+        filtro.soloStreaming = bottone.getAttribute('data-filtro') === 'streaming';
+        if (!filtro.soloStreaming) { filtro.piattaforma = ''; }
+      } else if (chip) {
+        filtro.piattaforma = chip.getAttribute('data-piattaforma');
+      } else if (!evento.target.closest('[data-stato]')) {
+        return;  // né filtro né "Visto": niente da ricalcolare
+      }
+      ricorda();
+      applica();
+    });
+
+    applica();
+  }());
+</script>
