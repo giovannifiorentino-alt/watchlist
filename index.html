@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>La mia watchlist</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d3fc0'/%3E%3Cpath d='M9 6h14v21l-7-5-7 5z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 10.5l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4z' fill='%23ffffff'/%3E%3C/svg%3E">
 <style>
   :root {
     --paper: #E2ECF4;      /* sfondo dell'area dei film: azzurro soft */
@@ -106,6 +107,13 @@
   #filtri-piattaforme { flex-direction: row; flex-wrap: wrap; gap: 0.35rem; }
   .filtri .chip { font-size: 0.62rem; letter-spacing: 0.06em; padding: 0.3rem 0.55rem; }
   .filtri .chip .n { margin-left: 0.35rem; opacity: 0.7; }
+
+  /* TOP e LGBT+: i due filtri che si sommano a "Solo in streaming", e il pulsante TOP sulle schede */
+  .filtri .n-filtro { margin-left: 0.45rem; opacity: 0.75; }
+  .filtri .pulsante#solo-top[aria-pressed="true"] { color: var(--card); background: var(--gold); border-color: var(--gold); }
+  .pulsante--top.scelto { color: var(--card); background: var(--gold); border-color: var(--gold); }
+  .ticket.top { border-left: 4px solid var(--gold); padding-left: 1.1rem; }
+  .vuoto-speciale[hidden] { display: none; }
 
   .indice-titolo {
     margin: 1.4rem 0 0.4rem;
@@ -235,6 +243,36 @@
   }
 
   .genre-badge:empty { display: none; }
+
+  /* Film scritto a mano da Giovanni, non arrivato dalla rassegna di news-cinema */
+  .badge-manuale {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: #7A4FB8;
+    border-radius: 2px;
+    padding: 0.18rem 0.5rem;
+    white-space: nowrap;
+    margin-right: 0.4rem;
+  }
+
+  /* Modulo «Aggiungi un film» nella colonna a sinistra */
+  .aggiungi { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .aggiungi label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .aggiungi input {
+    font: inherit; font-size: 0.9rem; padding: 0.5rem 0.6rem; border: 1px solid var(--ink-soft);
+    border-radius: 3px; background: var(--card); color: var(--ink); width: 100%; box-sizing: border-box;
+  }
+  .aggiungi .pulsante { text-align: center; }
+  .aggiungi .suggerimento { font-size: 0.72rem; color: var(--ink-soft); font-style: italic; margin: 0; }
+  .richieste { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+  .richieste li { font-size: 0.78rem; border-left: 3px solid var(--ink-soft); padding: 0.2rem 0.5rem; color: var(--ink); }
+  .richieste li.lavora { border-color: #7A4FB8; }
+  .richieste li.errore { border-color: #B33A3A; }
+  .richieste li.pronto { border-color: var(--accent); }
+  .richieste li small { display: block; color: var(--ink-soft); }
+  .richieste li button { font: inherit; font-size: 0.7rem; background: none; border: 0; color: var(--ink-soft); cursor: pointer; text-decoration: underline; padding: 0; }
 
   .ticket-body { display: contents; }
 
@@ -452,7 +490,6 @@
   [hidden] { display: none !important; }
 
   /* ---- Schermo stretto e telefono (l'app) ---- */
-
   @media (max-width: 1100px) {
     .shell { grid-template-columns: 1fr; }
     .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -473,6 +510,56 @@
   }
 </style>
 
+<script>
+  // Aperta come file, la pagina si sposta da sola su http://127.0.0.1:47815/Watchlist.html (servizio
+  // locale task-hera), lo stesso indirizzo da cui si apre la rassegna di news-cinema: il browser tiene
+  // una memoria separata per ogni indirizzo, e solo così le due pagine vedono gli stessi film TOP.
+  // Si sposta solo se il servizio risponde. Le scelte fatte qui (Visto, filtro, TOP) viaggiano
+  // nell'ancora #migra=… e dall'altra parte si aggiungono a quelle già presenti, senza sovrascriverle.
+  // La versione pubblica (app, GitHub Pages) non è mai su file:// e non tocca niente.
+  (function () {
+    var CHIAVI = ['watchlist-stati', 'watchlist-filtro', 'newscinema-top'];
+    var DESTINAZIONE = 'http://127.0.0.1:47815/Watchlist.html';
+
+    if (location.protocol === 'file:') {
+      if (!window.fetch) { return; }
+      fetch('http://127.0.0.1:47815/status', { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) { return; }
+        var pacco = {};
+        CHIAVI.forEach(function (k) {
+          try { var v = localStorage.getItem(k); if (v) { pacco[k] = v; } } catch (e) { /* niente memoria */ }
+        });
+        var ancora = '';
+        try { ancora = '#migra=' + encodeURIComponent(JSON.stringify(pacco)); } catch (e) { ancora = ''; }
+        location.replace(DESTINAZIONE + ancora);
+      }).catch(function () { /* servizio spento: si resta sulla pagina da file */ });
+      return;
+    }
+
+    var trovato = location.hash.match(/^#migra=(.*)$/);
+    if (!trovato) { return; }
+    try {
+      var pacco = JSON.parse(decodeURIComponent(trovato[1]));
+      CHIAVI.forEach(function (k) {
+        if (!pacco[k]) { return; }
+        var arrivato = JSON.parse(pacco[k]);
+        var qui = null;
+        try { qui = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { qui = null; }
+        var unito;
+        if (arrivato && typeof arrivato === 'object' && !Array.isArray(arrivato) && qui && typeof qui === 'object' && !Array.isArray(qui)) {
+          unito = {};
+          Object.keys(arrivato).forEach(function (c) { unito[c] = arrivato[c]; });
+          Object.keys(qui).forEach(function (c) { unito[c] = qui[c]; });   // a parità di voce vince quella già qui
+        } else {
+          unito = qui === null ? arrivato : qui;
+        }
+        localStorage.setItem(k, JSON.stringify(unito));
+      });
+    } catch (e) { /* ancora malformata: si ignora */ }
+    history.replaceState(null, '', location.pathname + location.search);
+  }());
+</script>
+
 <div class="shell pubblica">
 
   <aside class="side">
@@ -488,12 +575,24 @@
       </div>
     </header>
 
+    <form class="aggiungi solo-locale" id="aggiungi" autocomplete="off">
+      <label for="aggiungi-titolo">＋ Aggiungi un film a mano</label>
+      <input id="aggiungi-titolo" type="text" maxlength="150" placeholder="Titolo (e anno, se ce ne sono più d'uno)">
+      <button class="pulsante" type="submit" id="aggiungi-invia">Cerca e aggiungi</button>
+      <p class="suggerimento" id="aggiungi-nota" hidden>Si apre da http://127.0.0.1:47815/Watchlist.html: il servizio locale non risponde.</p>
+      <ul class="richieste" id="richieste"></ul>
+    </form>
+
     <div class="filtri" id="filtri">
       <div class="filtri-riga" role="group" aria-label="Quali film mostrare">
         <button class="pulsante pulsante--fantasma" type="button" data-filtro="tutti" aria-pressed="true">Tutti i film</button>
         <button class="pulsante pulsante--fantasma" type="button" data-filtro="streaming" aria-pressed="false">Solo in streaming</button>
       </div>
       <div class="filtri-riga" id="filtri-piattaforme" role="group" aria-label="Piattaforma" hidden></div>
+      <div class="filtri-riga" role="group" aria-label="Filtri aggiuntivi">
+        <button class="pulsante pulsante--fantasma" type="button" id="solo-top" aria-pressed="false">★ Solo TOP<span class="n-filtro" id="n-top">0</span></button>
+        <button class="pulsante pulsante--fantasma" type="button" id="solo-lgbt" aria-pressed="false">🏳️‍🌈 Solo LGBT+<span class="n-filtro" id="n-lgbt">0</span></button>
+      </div>
     </div>
 
     <div class="indice-titolo">I film</div>
@@ -507,13 +606,127 @@
   <section class="section" data-sezione="in-sala">
     <div class="section-head">
       <h2>In sala a Roma</h2>
-      <span class="conteggio">10</span>
+      <span class="conteggio">13</span>
       <div class="rule"></div>
     </div>
-        <article class="ticket" data-key="i-swear-e-piu-forte-di-me-2026" data-titolo="I Swear – È più forte di me" data-genere="Biografico / Drammatico / Commedia" data-valutazione="4/5 (97% su Rotten Tomatoes; Robert Aramayo premiato con il BAFTA come miglior attore)" data-streaming="0" data-piattaforme="">
+        <article class="ticket" data-key="la-bola-negra-2027" data-titolo="La Bola Negra" data-genere="Drammatico / Storico" data-valutazione="★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">La Bola Negra<span class="lgbt" title="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer" aria-label="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer">🏳️‍🌈</span></h3>
+        <span class="genre-badge">Drammatico / Storico</span>
+        
+      </div>
+      <div class="ticket-body">
+        <div class="row row--valutazione">
+          <span class="label">Valutazione</span>
+          <span class="value">★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)</span>
+        </div>
+        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Javier Calvo, Javier Ambrossi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg/500px-M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg"><figcaption><span class="ruolo">Regia</span>Javier Calvo, Javier Ambrossi</figcaption></figure><figure class="person-card"><img class="avatar" alt="Guitarricadelafuente" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg/500px-GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg"><figcaption>Guitarricadelafuente</figcaption></figure><figure class="person-card"><img class="avatar" alt="Penélope Cruz" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Penelope_Cruz_Venice_Film_Festival.jpg/500px-Penelope_Cruz_Venice_Film_Festival.jpg"><figcaption>Penélope Cruz</figcaption></figure><figure class="person-card"><img class="avatar" alt="Glenn Close" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Glenn_Close_TIFF_2025_%28cropped%29.jpg/500px-Glenn_Close_TIFF_2025_%28cropped%29.jpg"><figcaption>Glenn Close</figcaption></figure><figure class="person-card"><img class="avatar" alt="Miguel Bernardeau" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg/500px-Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg"><figcaption>Miguel Bernardeau</figcaption></figure><figure class="person-card"><img class="avatar" alt="Lola Dueñas" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Goyas_2025_-_Lola_Due%C3%B1as_02.jpg/500px-Goyas_2025_-_Lola_Due%C3%B1as_02.jpg"><figcaption>Lola Dueñas</figcaption></figure></div>
+        <div class="row row--trama">
+          <span class="label">Trama</span>
+          <span class="value">Il film parte dalle poche pagine rimaste di «La bola negra», opera teatrale incompiuta di Federico García Lorca, e ne immagina il seguito intrecciando tre storie in tre epoche, il 1932, il 1937 e il 2017, unite dal desiderio, dalla repressione e dalla memoria. La sceneggiatura è di Alberto Conejero. In concorso a Cannes 2026, dove Los Javis hanno condiviso il premio per la regia, ha raccolto sette candidature ai Golden Globe. È uscito in Spagna a settembre e negli Stati Uniti è su Netflix da inizio dicembre; in Italia arriva in sala il 14 gennaio 2027 con Movies Inspired.</span>
+        </div>
+        <div class="row"><p class="filmography"><strong>Del regista:</strong> La llamada (2017), Paquita Salas (serie, 2016), La Mesías (serie, 2023)</p></div>
+        <div class="row">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=23236">Quattro Fontane</a><span class="km"></span></li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/la-bola-negra">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">Recenserie / Hipertextual</span></p>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+    </article>
+    <article class="ticket" data-key="cambiare-l-acqua-ai-fiori-2027" data-titolo="Cambiare l&#x27;acqua ai fiori" data-genere="Drammatico / Mistero" data-valutazione="Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">Cambiare l&#x27;acqua ai fiori</h3>
+        <span class="genre-badge">Drammatico / Mistero</span>
+        
+      </div>
+      <div class="ticket-body">
+        <div class="row row--valutazione">
+          <span class="label">Valutazione</span>
+          <span class="value">Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)</span>
+        </div>
+        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Jean-Pierre Jeunet" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Jean-Pierre_Jeunet_M%C3%BCnchen_2014_%28cropped%29.JPG/500px-Jean-Pierre_Jeunet_M%C3%BCnchen_2014_%28cropped%29.JPG"><figcaption><span class="ruolo">Regia</span>Jean-Pierre Jeunet</figcaption></figure><figure class="person-card"><img class="avatar" alt="Leïla Bekhti" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Le%C3%AFla_Bekhti_Cannes_2018.jpg/500px-Le%C3%AFla_Bekhti_Cannes_2018.jpg"><figcaption>Leïla Bekhti</figcaption></figure><figure class="person-card"><img class="avatar" alt="Matthias Schoenaerts" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Matthias_Schoenaerts_C%C3%A9sar_2016.jpg/500px-Matthias_Schoenaerts_C%C3%A9sar_2016.jpg"><figcaption>Matthias Schoenaerts</figcaption></figure><figure class="person-card"><img class="avatar" alt="Melvil Poupaud" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/MELVIL_P.jpeg/500px-MELVIL_P.jpeg"><figcaption>Melvil Poupaud</figcaption></figure><figure class="person-card"><img class="avatar" alt="Sergio Castellitto" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Sergio_Castellitto_Venezia_2009.jpg/500px-Sergio_Castellitto_Venezia_2009.jpg"><figcaption>Sergio Castellitto</figcaption></figure></div>
+        <div class="row row--trama">
+          <span class="label">Trama</span>
+          <span class="value">Tratto dal romanzo bestseller di Valérie Perrin (2018, oltre tre milioni di copie vendute nel mondo), è il ritorno al cinema di Jeunet. Per ComingSoon.it è una storia di segreti, bugie e rimpianti: nella prima parte contano soprattutto i personaggi, poi il film vira quasi verso il thriller, con nuovi dettagli sulla misteriosa morte della piccola Léonine e di Philippe ragazzo. In Italia lo distribuisce Lucky Red, durata 132 minuti.</span>
+        </div>
+        <div class="row"><p class="filmography"><strong>Del regista:</strong> Delicatessen (1991, con Marc Caro), Il favoloso mondo di Amélie (2001), Un long dimanche de fiançailles (2004)</p></div>
+        <div class="row">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=23077">Quattro Fontane</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/lux/525/ticket/?idf=23077">Lux</a><span class="km"></span></li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/cambiare-lacqua-ai-fiori">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">MYmovies / ComingSoon.it</span></p>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+    </article>
+    <article class="ticket" data-key="the-debut-la-grande-occasione-2027" data-titolo="The Debut – La grande occasione" data-genere="Commedia / Drammatico" data-valutazione="4/5 (Time Out 5/5, Movieplayer 4/5, MYmovies 3,3/5; Rotten Tomatoes: «una gemma graffiante»)" data-streaming="0" data-piattaforme="">
+      <div class="ticket-head">
+        <h3 class="ticket-title">The Debut – La grande occasione</h3>
+        <span class="genre-badge">Commedia / Drammatico</span>
+        
+      </div>
+      <div class="ticket-body">
+        <div class="row row--valutazione">
+          <span class="label">Valutazione</span>
+          <span class="value">4/5 (Time Out 5/5, Movieplayer 4/5, MYmovies 3,3/5; Rotten Tomatoes: «una gemma graffiante»)</span>
+        </div>
+        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Jesse Eisenberg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/500px-JesseEisenberg-byPhilipRomano.jpg"><figcaption><span class="ruolo">Regia</span>Jesse Eisenberg</figcaption></figure><figure class="person-card"><img class="avatar" alt="Julianne Moore" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_%28cropped_2%29.jpg/500px-Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_%28cropped_2%29.jpg"><figcaption>Julianne Moore</figcaption></figure><figure class="person-card"><img class="avatar" alt="Paul Giamatti" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Paul_Giamatti_at_the_2026_New_York_Film_Festival-032.jpg/500px-Paul_Giamatti_at_the_2026_New_York_Film_Festival-032.jpg"><figcaption>Paul Giamatti</figcaption></figure><figure class="person-card"><img class="avatar" alt="Bernadette Peters" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/BernadettePeters-byPhilipRomano.jpg/500px-BernadettePeters-byPhilipRomano.jpg"><figcaption>Bernadette Peters</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Halle Bailey</figcaption></figure></div>
+        <div class="row row--trama">
+          <span class="label">Trama</span>
+          <span class="value">Mona Friedman è una donna timida di mezza età del New Jersey, casalinga, che si iscrive al musical della sua comunità e si butta nel teatro: la passione le cambia la vita. Eisenberg scrive e dirige, con Moore protagonista e Giamatti al suo fianco, in una commedia sul teatro di comunità. Moore ha ottenuto una candidatura ai Golden Globe come migliore attrice in un musical o commedia, Eisenberg per la sceneggiatura. In sala dal 1° gennaio con I Wonder Pictures.</span>
+        </div>
+        <div class="row"><p class="filmography"><strong>Del regista:</strong> When You Finish Saving the World (2022), A Real Pain (2024)</p></div>
+        <div class="row">
+          <span class="label">Cinema</span>
+          <div class="value">
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22881">Farnese</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/tibur/551/ticket/?idf=22881">Tibur</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/lux/525/ticket/?idf=22881">Lux</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/the-space-cinema-parco-de-medici/557/ticket/?idf=22881">The Space Cinema Parco de&#x27; Medici</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/cineland/495/ticket/?idf=22881">Cineland</a><span class="km"></span></li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/the-debut-la-grande-occasione">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">ComingSoon.it / BFI Sight and Sound</span></p>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+    </article>
+    <article class="ticket" data-key="i-swear-e-piu-forte-di-me-2026" data-titolo="I Swear – È più forte di me" data-genere="Biografico / Drammatico / Commedia" data-valutazione="4/5 (97% su Rotten Tomatoes; Robert Aramayo premiato con il BAFTA come miglior attore)" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">I Swear – È più forte di me</h3>
         <span class="genre-badge">Biografico / Drammatico / Commedia</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -542,15 +755,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-12-02 — dalla rassegna di <span class="name">4Pareteita / Rotten Tomatoes / Film Threat</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="succedera-questa-notte-2026" data-titolo="Succederà questa notte" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Succederà questa notte</h3>
         <span class="genre-badge">Drammatico/Sentimentale</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -583,15 +797,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-11-22 — dalla rassegna di <span class="name">ComingSoon.it, Rolling Stone Italia</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="club-kid-2026" data-titolo="Club Kid" data-genere="Commedia/Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Club Kid<span class="lgbt" title="Storia o dinamiche LGBT+: Il protagonista è un PR gay della notte newyorkese che scopre di avere un figlio; il film racconta la scena queer di New York" aria-label="Storia o dinamiche LGBT+: Il protagonista è un PR gay della notte newyorkese che scopre di avere un figlio; il film racconta la scena queer di New York">🏳️‍🌈</span></h3>
         <span class="genre-badge">Commedia/Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -618,15 +833,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-11-22 — dalla rassegna di <span class="name">The Hollywood Reporter, Time, MYmovies</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="nella-gioia-e-nel-dolore-2026" data-titolo="Nella gioia e nel dolore" data-genere="Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Nella gioia e nel dolore<span class="lgbt" title="Storia o dinamiche LGBT+: Fra gli amici della protagonista c&#x27;è una coppia gay sempre in lite" aria-label="Storia o dinamiche LGBT+: Fra gli amici della protagonista c&#x27;è una coppia gay sempre in lite">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -659,15 +875,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-11-22 — dalla rassegna di <span class="name">ComingSoon.it, Cinefily</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="elsinore-2027" data-titolo="Elsinore" data-genere="Biografico/Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Elsinore<span class="lgbt" title="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80" aria-label="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80">🏳️‍🌈</span></h3>
         <span class="genre-badge">Biografico/Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -694,15 +911,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">Il Fatto Quotidiano</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="minotaur-2026" data-titolo="Minotaur" data-genere="Drammatico/Thriller" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Minotaur</h3>
         <span class="genre-badge">Drammatico/Thriller</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -729,15 +947,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">MYmovies</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="dio-ride-2026" data-titolo="Dio ride" data-genere="Commedia / Storico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Dio ride</h3>
         <span class="genre-badge">Commedia / Storico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -765,15 +984,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">La Biennale di Venezia / Quotidiano.net</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="wild-horse-nine-2026" data-titolo="Wild Horse Nine" data-genere="Commedia nera / Spionaggio" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Wild Horse Nine</h3>
         <span class="genre-badge">Commedia nera / Spionaggio</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -803,15 +1023,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">ANSA / The Film Stage</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="il-rumore-delle-cose-nuove-2026" data-titolo="Il rumore delle cose nuove" data-genere="Commedia / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Il rumore delle cose nuove</h3>
         <span class="genre-badge">Commedia / Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -838,15 +1059,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">ComingSoon.it / Fondazione Cinema per Roma</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="fjord-2026" data-titolo="Fjord" data-genere="Drammatico / Thriller" data-valutazione="4,5/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Fjord</h3>
         <span class="genre-badge">Drammatico / Thriller</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -874,9 +1096,9 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">ComingSoon.it / Variety</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
   </section>
@@ -891,6 +1113,7 @@
       <div class="ticket-head">
         <h3 class="ticket-title">Digger</h3>
         <span class="genre-badge">Commedia / Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -917,15 +1140,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">Variety / IndieWire / The Hollywood Reporter</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="the-echo-chamber-2026" data-titolo="The Echo Chamber" data-genere="Drammatico / Sentimentale" data-valutazione="4/5" data-streaming="1" data-piattaforme="Apple TV Store|Rakuten TV">
       <div class="ticket-head">
         <h3 class="ticket-title">The Echo Chamber</h3>
         <span class="genre-badge">Drammatico / Sentimentale</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -952,15 +1176,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-15 — dalla rassegna di <span class="name">The Hollywood Reporter / Deadline</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="klara-e-il-sole-2026" data-titolo="Klara e il sole" data-genere="Fantascienza / Drammatico" data-valutazione="Non ancora recensito" data-streaming="1" data-piattaforme="Apple TV Store|Prime Video Store|Rakuten TV">
       <div class="ticket-head">
         <h3 class="ticket-title">Klara e il sole</h3>
         <span class="genre-badge">Fantascienza / Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -987,15 +1212,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">ComingSoon.it / The Hollywood Reporter</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="santiago-un-cammino-per-ricominciare-2026" data-titolo="Santiago – Un cammino per ricominciare" data-genere="Commedia/Drammatico" data-valutazione="3/5" data-streaming="1" data-piattaforme="Apple TV Store|Prime Video Store">
       <div class="ticket-head">
         <h3 class="ticket-title">Santiago – Un cammino per ricominciare</h3>
         <span class="genre-badge">Commedia/Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1022,15 +1248,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-23 — dalla rassegna di <span class="name">MYmovies / Officine Ubu</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="the-invite-il-piacere-e-tutto-nostro-2026" data-titolo="The Invite – Il piacere è tutto nostro" data-genere="Commedia / Drammatico" data-valutazione="4/5" data-streaming="1" data-piattaforme="Prime Video Store|Rakuten TV|Apple TV Store|CHILI">
       <div class="ticket-head">
         <h3 class="ticket-title">The Invite – Il piacere è tutto nostro<span class="lgbt" title="Storia o dinamiche LGBT+: Pína, la vicina, si dice bi-curiosa e bacia Angela durante la proposta di sesso di gruppo; anche Angela ne è attratta" aria-label="Storia o dinamiche LGBT+: Pína, la vicina, si dice bi-curiosa e bacia Angela durante la proposta di sesso di gruppo; anche Angela ne è attratta">🏳️‍🌈</span></h3>
         <span class="genre-badge">Commedia / Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1057,15 +1284,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-15 — dalla rassegna di <span class="name">Variety / Sky TG24</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="ragione-e-sentimento-2026" data-titolo="Ragione e sentimento" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="1" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
       <div class="ticket-head">
         <h3 class="ticket-title">Ragione e sentimento</h3>
         <span class="genre-badge">Drammatico/Sentimentale</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1092,15 +1320,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">Movieplayer.it / TheWrap</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="quasimodo-l-anima-di-parigi-2026" data-titolo="Quasimodo, l&#x27;anima di Parigi" data-genere="Drammatico / Storico" data-valutazione="Non ancora recensito" data-streaming="1" data-piattaforme="Netflix">
       <div class="ticket-head">
         <h3 class="ticket-title">Quasimodo, l&#x27;anima di Parigi</h3>
         <span class="genre-badge">Drammatico / Storico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1127,15 +1356,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="the-social-reckoning-2026" data-titolo="The Social Reckoning" data-genere="Drammatico / Biografico" data-valutazione="Non ancora recensito" data-streaming="1" data-piattaforme="Apple TV Store|Prime Video Store|Rakuten TV">
       <div class="ticket-head">
         <h3 class="ticket-title">The Social Reckoning</h3>
         <span class="genre-badge">Drammatico / Biografico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1162,15 +1392,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-02 — dalla rassegna di <span class="name">Deadline / MYmovies.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="verity-2026" data-titolo="Verity" data-genere="Thriller/Drammatico" data-valutazione="Non ancora recensito" data-streaming="1" data-piattaforme="MGM Plus Amazon Channel|Prime Video|Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
       <div class="ticket-head">
         <h3 class="ticket-title">Verity</h3>
         <span class="genre-badge">Thriller/Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1197,9 +1428,9 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-23 — dalla rassegna di <span class="name">ComingSoon / The Hollywood Reporter</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
   </section>
@@ -1207,13 +1438,14 @@
   <section class="section" data-sezione="in-arrivo">
     <div class="section-head">
       <h2>In arrivo</h2>
-      <span class="conteggio">22</span>
+      <span class="conteggio">18</span>
       <div class="rule"></div>
     </div>
         <article class="ticket" data-key="follemente-capitolo-secondo-2027" data-titolo="Follemente – Capitolo Secondo" data-genere="Commedia / Sentimentale" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Follemente – Capitolo Secondo</h3>
         <span class="genre-badge">Commedia / Sentimentale</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1235,55 +1467,21 @@
         <div class="row">
           <span class="label">Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
+<p class="cinema-nota">Non trovato su JustWatch</p>
           </div>
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">ComingSoon.it, Cinefilos, Fortune Italia</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
-      </div>
-    </article>
-    <article class="ticket" data-key="la-bola-negra-2027" data-titolo="La Bola Negra" data-genere="Drammatico / Storico" data-valutazione="★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)" data-streaming="0" data-piattaforme="">
-      <div class="ticket-head">
-        <h3 class="ticket-title">La Bola Negra<span class="lgbt" title="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer" aria-label="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer">🏳️‍🌈</span></h3>
-        <span class="genre-badge">Drammatico / Storico</span>
-      </div>
-      <div class="ticket-body">
-        <div class="row row--valutazione">
-          <span class="label">Valutazione</span>
-          <span class="value">★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)</span>
-        </div>
-        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Javier Calvo, Javier Ambrossi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg/500px-M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg"><figcaption><span class="ruolo">Regia</span>Javier Calvo, Javier Ambrossi</figcaption></figure><figure class="person-card"><img class="avatar" alt="Guitarricadelafuente" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg/500px-GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg"><figcaption>Guitarricadelafuente</figcaption></figure><figure class="person-card"><img class="avatar" alt="Penélope Cruz" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Penelope_Cruz_Venice_Film_Festival.jpg/500px-Penelope_Cruz_Venice_Film_Festival.jpg"><figcaption>Penélope Cruz</figcaption></figure><figure class="person-card"><img class="avatar" alt="Glenn Close" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Glenn_Close_TIFF_2025_%28cropped%29.jpg/500px-Glenn_Close_TIFF_2025_%28cropped%29.jpg"><figcaption>Glenn Close</figcaption></figure><figure class="person-card"><img class="avatar" alt="Miguel Bernardeau" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg/500px-Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg"><figcaption>Miguel Bernardeau</figcaption></figure><figure class="person-card"><img class="avatar" alt="Lola Dueñas" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Goyas_2025_-_Lola_Due%C3%B1as_02.jpg/500px-Goyas_2025_-_Lola_Due%C3%B1as_02.jpg"><figcaption>Lola Dueñas</figcaption></figure></div>
-        <div class="row row--trama">
-          <span class="label">Trama</span>
-          <span class="value">Il film parte dalle poche pagine rimaste di «La bola negra», opera teatrale incompiuta di Federico García Lorca, e ne immagina il seguito intrecciando tre storie in tre epoche, il 1932, il 1937 e il 2017, unite dal desiderio, dalla repressione e dalla memoria. La sceneggiatura è di Alberto Conejero. In concorso a Cannes 2026, dove Los Javis hanno condiviso il premio per la regia, ha raccolto sette candidature ai Golden Globe. È uscito in Spagna a settembre e negli Stati Uniti è su Netflix da inizio dicembre; in Italia arriva in sala il 14 gennaio 2027 con Movies Inspired.</span>
-        </div>
-        <div class="row"><p class="filmography"><strong>Del regista:</strong> La llamada (2017), Paquita Salas (serie, 2016), La Mesías (serie, 2023)</p></div>
-        <div class="row">
-          <span class="label">Cinema</span>
-          <div class="value">
-<p class="cinema-nota">In uscita il 2027-01-14</p>
-          </div>
-        </div>
-        <div class="row">
-          <span class="label">Streaming</span>
-          <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
-          </div>
-        </div>
-      </div>
-      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">Recenserie / Hipertextual</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="artificial-2027" data-titolo="Artificial" data-genere="Drammatico / Satira" data-valutazione="★★★☆☆ 3,5/5 (AV Club B; Screen Daily «spuntato»; Garfield lodato da tutti)" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Artificial<span class="lgbt" title="Storia o dinamiche LGBT+: Sam Altman, il protagonista, è gay e nel film compare il suo compagno" aria-label="Storia o dinamiche LGBT+: Sam Altman, il protagonista, è gay e nel film compare il suo compagno">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico / Satira</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1305,20 +1503,21 @@
         <div class="row">
           <span class="label">Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/artificial">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="coward-2027" data-titolo="Coward" data-genere="Drammatico / Guerra" data-valutazione="★★★☆☆ 3,4/5 (MYmovies 3,36 su 8 recensioni; Time Out 3/5)" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Coward<span class="lgbt" title="Storia o dinamiche LGBT+: Storia d&#x27;amore nascosta fra due giovani soldati, Pierre e Francis, nelle trincee della Prima guerra mondiale" aria-label="Storia o dinamiche LGBT+: Storia d&#x27;amore nascosta fra due giovani soldati, Pierre e Francis, nelle trincee della Prima guerra mondiale">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico / Guerra</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1340,20 +1539,21 @@
         <div class="row">
           <span class="label">Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/coward">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">MYmovies.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="7-anniversari-2027" data-titolo="7 Anniversari" data-genere="Commedia / Sentimentale" data-valutazione="★★★☆☆ 3,5/5 (Libero 7/10; esordio solido secondo la critica della Festa di Roma)" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">7 Anniversari</h3>
         <span class="genre-badge">Commedia / Sentimentale</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1375,20 +1575,21 @@
         <div class="row">
           <span class="label">Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/7-anniversari">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="scherzetto-2027" data-titolo="Scherzetto" data-genere="Drammatico / Commedia" data-valutazione="3/5 (per Bestmovie «la sorpresa italiana più bella» di Venezia; più freddo Cinefilos, 2,5)" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Scherzetto</h3>
         <span class="genre-badge">Drammatico / Commedia</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1410,20 +1611,21 @@
         <div class="row">
           <span class="label">Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/scherzetto">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">Sorrisi, La Biennale di Venezia</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="animal-friends-2026" data-titolo="Animal Friends" data-genere="Commedia / Animazione" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Animal Friends</h3>
         <span class="genre-badge">Commedia / Animazione</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1445,20 +1647,21 @@
         <div class="row">
           <span class="label">Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/animal-friends">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">TheWrap, FilmStarts, MYmovies</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="ink-2026" data-titolo="Ink" data-genere="Drammatico / Biografico" data-valutazione="3,5/5 (SCMP 3,5/5; recensioni in gran parte positive dopo l&#x27;apertura di Venezia 83)" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Ink</h3>
         <span class="genre-badge">Drammatico / Biografico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1480,90 +1683,21 @@
         <div class="row">
           <span class="label">Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/ink-2027">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">Rolling Stone Italia, ComingSoon.it, Variety, SCMP</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
-      </div>
-    </article>
-    <article class="ticket" data-key="cambiare-l-acqua-ai-fiori-2027" data-titolo="Cambiare l&#x27;acqua ai fiori" data-genere="Drammatico / Mistero" data-valutazione="Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)" data-streaming="0" data-piattaforme="">
-      <div class="ticket-head">
-        <h3 class="ticket-title">Cambiare l&#x27;acqua ai fiori</h3>
-        <span class="genre-badge">Drammatico / Mistero</span>
-      </div>
-      <div class="ticket-body">
-        <div class="row row--valutazione">
-          <span class="label">Valutazione</span>
-          <span class="value">Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)</span>
-        </div>
-        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Jean-Pierre Jeunet" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Jean-Pierre_Jeunet_M%C3%BCnchen_2014_%28cropped%29.JPG/500px-Jean-Pierre_Jeunet_M%C3%BCnchen_2014_%28cropped%29.JPG"><figcaption><span class="ruolo">Regia</span>Jean-Pierre Jeunet</figcaption></figure><figure class="person-card"><img class="avatar" alt="Leïla Bekhti" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Le%C3%AFla_Bekhti_Cannes_2018.jpg/500px-Le%C3%AFla_Bekhti_Cannes_2018.jpg"><figcaption>Leïla Bekhti</figcaption></figure><figure class="person-card"><img class="avatar" alt="Matthias Schoenaerts" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Matthias_Schoenaerts_C%C3%A9sar_2016.jpg/500px-Matthias_Schoenaerts_C%C3%A9sar_2016.jpg"><figcaption>Matthias Schoenaerts</figcaption></figure><figure class="person-card"><img class="avatar" alt="Melvil Poupaud" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/MELVIL_P.jpeg/500px-MELVIL_P.jpeg"><figcaption>Melvil Poupaud</figcaption></figure><figure class="person-card"><img class="avatar" alt="Sergio Castellitto" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Sergio_Castellitto_Venezia_2009.jpg/500px-Sergio_Castellitto_Venezia_2009.jpg"><figcaption>Sergio Castellitto</figcaption></figure></div>
-        <div class="row row--trama">
-          <span class="label">Trama</span>
-          <span class="value">Tratto dal romanzo bestseller di Valérie Perrin (2018, oltre tre milioni di copie vendute nel mondo), è il ritorno al cinema di Jeunet. Per ComingSoon.it è una storia di segreti, bugie e rimpianti: nella prima parte contano soprattutto i personaggi, poi il film vira quasi verso il thriller, con nuovi dettagli sulla misteriosa morte della piccola Léonine e di Philippe ragazzo. In Italia lo distribuisce Lucky Red, durata 132 minuti.</span>
-        </div>
-        <div class="row"><p class="filmography"><strong>Del regista:</strong> Delicatessen (1991, con Marc Caro), Il favoloso mondo di Amélie (2001), Un long dimanche de fiançailles (2004)</p></div>
-        <div class="row">
-          <span class="label">Cinema</span>
-          <div class="value">
-<p class="cinema-nota">In uscita il 2027-01-05</p>
-          </div>
-        </div>
-        <div class="row">
-          <span class="label">Streaming</span>
-          <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
-          </div>
-        </div>
-      </div>
-      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">MYmovies / ComingSoon.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
-      </div>
-    </article>
-    <article class="ticket" data-key="the-debut-la-grande-occasione-2027" data-titolo="The Debut – La grande occasione" data-genere="Commedia / Drammatico" data-valutazione="4/5 (Time Out 5/5, Movieplayer 4/5, MYmovies 3,3/5; Rotten Tomatoes: «una gemma graffiante»)" data-streaming="0" data-piattaforme="">
-      <div class="ticket-head">
-        <h3 class="ticket-title">The Debut – La grande occasione</h3>
-        <span class="genre-badge">Commedia / Drammatico</span>
-      </div>
-      <div class="ticket-body">
-        <div class="row row--valutazione">
-          <span class="label">Valutazione</span>
-          <span class="value">4/5 (Time Out 5/5, Movieplayer 4/5, MYmovies 3,3/5; Rotten Tomatoes: «una gemma graffiante»)</span>
-        </div>
-        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Jesse Eisenberg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/JesseEisenberg-byPhilipRomano.jpg/500px-JesseEisenberg-byPhilipRomano.jpg"><figcaption><span class="ruolo">Regia</span>Jesse Eisenberg</figcaption></figure><figure class="person-card"><img class="avatar" alt="Julianne Moore" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_%28cropped_2%29.jpg/500px-Julianne_Moore_at_the_2026_Cannes_Film_Festival-65472_%28cropped_2%29.jpg"><figcaption>Julianne Moore</figcaption></figure><figure class="person-card"><img class="avatar" alt="Paul Giamatti" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Paul_Giamatti_at_the_2026_New_York_Film_Festival-032.jpg/500px-Paul_Giamatti_at_the_2026_New_York_Film_Festival-032.jpg"><figcaption>Paul Giamatti</figcaption></figure><figure class="person-card"><img class="avatar" alt="Bernadette Peters" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/BernadettePeters-byPhilipRomano.jpg/500px-BernadettePeters-byPhilipRomano.jpg"><figcaption>Bernadette Peters</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Halle Bailey</figcaption></figure></div>
-        <div class="row row--trama">
-          <span class="label">Trama</span>
-          <span class="value">Mona Friedman è una donna timida di mezza età del New Jersey, casalinga, che si iscrive al musical della sua comunità e si butta nel teatro: la passione le cambia la vita. Eisenberg scrive e dirige, con Moore protagonista e Giamatti al suo fianco, in una commedia sul teatro di comunità. Moore ha ottenuto una candidatura ai Golden Globe come migliore attrice in un musical o commedia, Eisenberg per la sceneggiatura. In sala dal 1° gennaio con I Wonder Pictures.</span>
-        </div>
-        <div class="row"><p class="filmography"><strong>Del regista:</strong> When You Finish Saving the World (2022), A Real Pain (2024)</p></div>
-        <div class="row">
-          <span class="label">Cinema</span>
-          <div class="value">
-<p class="cinema-nota">In uscita il 2027-01-01</p>
-          </div>
-        </div>
-        <div class="row">
-          <span class="label">Streaming</span>
-          <div class="value">
-<p class="cinema-nota">Non ancora controllato</p>
-          </div>
-        </div>
-      </div>
-      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">ComingSoon.it / BFI Sight and Sound</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="artificial-2026" data-titolo="Artificial" data-genere="Drammatico / Biografico" data-valutazione="4/5 (critica entusiasta al New York Film Festival)" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Artificial<span class="lgbt" title="Storia o dinamiche LGBT+: Sam Altman è gay e nel film compare con il suo compagno nella tenuta di Napa" aria-label="Storia o dinamiche LGBT+: Sam Altman è gay e nel film compare con il suo compagno nella tenuta di Napa">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico / Biografico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1590,15 +1724,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-12-02 — dalla rassegna di <span class="name">TheWrap / Screen Daily / JoBlo</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="mustang-2026" data-titolo="Mustang" data-genere="Documentario" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Mustang</h3>
         <span class="genre-badge">Documentario</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1625,15 +1760,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="caro-mondo-crudele-2026" data-titolo="Caro mondo crudele" data-genere="Commedia drammatica/Animazione" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Caro mondo crudele</h3>
         <span class="genre-badge">Commedia drammatica/Animazione</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1660,15 +1796,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">ANSA</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="nel-silenzio-delle-stanze-2026" data-titolo="Nel silenzio delle stanze" data-genere="Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Nel silenzio delle stanze<span class="lgbt" title="Storia o dinamiche LGBT+: Fra la moglie e la domestica incinta del marito nasce, in silenzio, un legame d&#x27;amore" aria-label="Storia o dinamiche LGBT+: Fra la moglie e la domestica incinta del marito nasce, in silenzio, un legame d&#x27;amore">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1695,15 +1832,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">MYmovies</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="fatherland-2026" data-titolo="Fatherland" data-genere="Drammatico" data-valutazione="4,5/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Fatherland<span class="lgbt" title="Storia o dinamiche LGBT+: Il figlio di Thomas Mann, Klaus, è apertamente gay: il film si apre con lui e il suo suicidio pesa su tutta la storia" aria-label="Storia o dinamiche LGBT+: Il figlio di Thomas Mann, Klaus, è apertamente gay: il film si apre con lui e il suo suicidio pesa su tutta la storia">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1730,15 +1868,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">Cinefilos.it / Screen Daily</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="l-uomo-giusto-2026" data-titolo="L&#x27;uomo giusto" data-genere="Thriller / Noir" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">L&#x27;uomo giusto</h3>
         <span class="genre-badge">Thriller / Noir</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1765,50 +1904,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-10-13 — dalla rassegna di <span class="name">Cinefilos.it / Sky TG24</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
-      </div>
-    </article>
-    <article class="ticket" data-key="la-citta-dei-vivi-2026" data-titolo="La città dei vivi" data-genere="Drammatico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
-      <div class="ticket-head">
-        <h3 class="ticket-title">La città dei vivi<span class="lgbt" title="Storia o dinamiche LGBT+: Il protagonista, fidanzato con una ragazza, frequenta incontri a pagamento con altri uomini, ed è in quel giro che viene ucciso" aria-label="Storia o dinamiche LGBT+: Il protagonista, fidanzato con una ragazza, frequenta incontri a pagamento con altri uomini, ed è in quel giro che viene ucciso">🏳️‍🌈</span></h3>
-        <span class="genre-badge">Drammatico</span>
-      </div>
-      <div class="ticket-body">
-        <div class="row row--valutazione">
-          <span class="label">Valutazione</span>
-          <span class="value">4/5</span>
-        </div>
-        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Edoardo Gabbriellini" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Edoardo_Gabbriellini.jpg/500px-Edoardo_Gabbriellini.jpg"><figcaption><span class="ruolo">Regia</span>Edoardo Gabbriellini</figcaption></figure><figure class="person-card"><img class="avatar" alt="Valerio Mastandrea" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Valerio_Mastandrea.jpg/500px-Valerio_Mastandrea.jpg"><figcaption>Valerio Mastandrea</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Emanuele Maria Di Stefano</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Gaia Merlonghi</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Roberta Mattei</figcaption></figure></div>
-        <div class="row row--trama">
-          <span class="label">Trama</span>
-          <span class="value">Luca ha ventitré anni, una famiglia adottiva che lo ama, degli amici tra periferia e centro di Roma e una fidanzata. Sta cercando la sua strada, in quell&#x27;età in cui tutto sembra ancora possibile e già perduto insieme. Una notte, dopo un incontro apparentemente casuale, la sua vita si spezza contro una violenza cieca e insensata. Liberamente tratto dal romanzo di Nicola Lagioia sull&#x27;omicidio di Luca Varani, il film è passato in concorso a Orizzonti a Venezia 83 e la critica lo ha accolto come un&#x27;opera matura e sobria che avrebbe meritato il concorso principale.</span>
-        </div>
-        <div class="row"><p class="filmography"><strong>Del regista:</strong> B.B. e il cormorano (2003), Padroni di casa (2012)</p></div>
-        <div class="row">
-          <span class="label">Cinema</span>
-          <div class="value">
-<p class="cinema-nota">Non in sala a Roma in questo momento</p>
-          </div>
-        </div>
-        <div class="row">
-          <span class="label">Streaming</span>
-          <div class="value">
-<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/la-citta-dei-vivi">scheda JustWatch</a></p>
-          </div>
-        </div>
-      </div>
-      <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">Il Fatto Quotidiano / MYmovies</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="je-so-pazzo-2026" data-titolo="Je so&#x27; pazzo" data-genere="Biografico / Musicale / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Je so&#x27; pazzo</h3>
         <span class="genre-badge">Biografico / Musicale / Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1835,15 +1940,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-27 — dalla rassegna di <span class="name">Sky TG24 / CinemaItaliano.info</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="prima-facie-2026" data-titolo="Prima Facie" data-genere="Drammatico / Legal" data-valutazione="Non ancora recensito" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Prima Facie</h3>
         <span class="genre-badge">Drammatico / Legal</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1870,15 +1976,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-10 — dalla rassegna di <span class="name">Variety / Playbill</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="nessun-dolore-2026" data-titolo="Nessun Dolore" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Nessun Dolore</h3>
         <span class="genre-badge">Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1905,15 +2012,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-08 — dalla rassegna di <span class="name">Quinlan.it / Sky TG24</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="silent-friend-2026" data-titolo="Silent Friend" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Silent Friend</h3>
         <span class="genre-badge">Drammatico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1940,15 +2048,16 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-08 — dalla rassegna di <span class="name">The Hollywood Reporter / MYmovies.it</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
     <article class="ticket" data-key="palestina-36-quando-tutto-ebbe-inizio-2026" data-titolo="Palestina 36 — Quando tutto ebbe inizio" data-genere="Drammatico / Storico" data-valutazione="4/5" data-streaming="0" data-piattaforme="">
       <div class="ticket-head">
         <h3 class="ticket-title">Palestina 36 — Quando tutto ebbe inizio</h3>
         <span class="genre-badge">Drammatico / Storico</span>
+        
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
@@ -1975,9 +2084,9 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-09-08 — dalla rassegna di <span class="name">MYmovies / Deadline</span></p>
-      <div class="azioni solo-locale">
-        <button class="pulsante" type="button" data-stato="visto">Visto</button>
-        <button class="pulsante pulsante--fantasma" type="button" data-stato="scartato">Non mi interessa</button>
+      <div class="azioni">
+        <button class="pulsante solo-locale" type="button" data-stato="visto">Visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
   </section>
@@ -1985,11 +2094,15 @@
   <section class="section" data-sezione="archiviati">
     <div class="section-head">
       <h2>Già visti</h2>
-      <span class="conteggio">0</span>
+      <span class="conteggio">1</span>
       <div class="rule"></div>
     </div>
     <div class="archivio" id="lista-archiviati">
-            <p class="vuoto">Nessun film ancora archiviato</p>
+            <div class="compatta" data-key="la-citta-dei-vivi-2026">
+        <span class="titolo">La città dei vivi<span class="lgbt" title="Storia o dinamiche LGBT+: Il protagonista, fidanzato con una ragazza, frequenta incontri a pagamento con altri uomini, ed è in quel giro che viene ucciso" aria-label="Storia o dinamiche LGBT+: Il protagonista, fidanzato con una ragazza, frequenta incontri a pagamento con altri uomini, ed è in quel giro che viene ucciso">🏳️‍🌈</span></span>
+        <span class="meta">Drammatico · 4/5</span>
+        <span class="etichetta">visto</span>
+      </div>
     </div>
   </section>
 
@@ -2070,6 +2183,85 @@
       });
     });
   }
+</script>
+
+<script>
+  // Aggiunta a mano di un film: il titolo va al servizio locale (task-hera, porta 47815), che chiede a Claude
+  // di cercare la scheda, la versa in archivio con origine "manuale" e rilancia watchlist.py per cinema e streaming.
+  // Qui si mostra solo l'avanzamento e, a lavoro finito, si ricarica la pagina.
+  (function () {
+    var form = document.getElementById('aggiungi');
+    if (!form || !window.fetch) { return; }
+    var BASE = 'http://127.0.0.1:47815';
+    var campo = document.getElementById('aggiungi-titolo');
+    var lista = document.getElementById('richieste');
+    var nota = document.getElementById('aggiungi-nota');
+    var inCorso = {};      // id → true, per le richieste che aspettiamo di vedere finite
+    var timer = null;
+
+    var ETICHETTE = { coda: 'in coda…', ricerca: 'cerco la scheda…', aggiornamento: 'controllo cinema e streaming…',
+                      pronto: 'aggiunto', errore: 'non riuscito' };
+
+    function disegna(voci) {
+      lista.innerHTML = '';
+      voci.forEach(function (v) {
+        var li = document.createElement('li');
+        li.className = v.stato === 'pronto' ? 'pronto' : v.stato === 'errore' ? 'errore' : 'lavora';
+        var t = document.createElement('strong');
+        t.textContent = v.titolo_trovato || v.titolo;
+        li.appendChild(t);
+        li.appendChild(document.createTextNode(' — ' + (ETICHETTE[v.stato] || v.stato)));
+        if (v.messaggio && v.stato !== 'pronto') {
+          var m = document.createElement('small');
+          m.textContent = v.messaggio;
+          li.appendChild(m);
+        }
+        if (v.stato === 'errore' || v.stato === 'pronto') {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = 'togli dall\'elenco';
+          b.addEventListener('click', function () {
+            fetch(BASE + '/watchlist/richieste/togli', { method: 'POST', headers: { 'X-Task-Hera': '1', 'Content-Type': 'application/json' },
+                                                        body: JSON.stringify({ id: v.id }) }).then(controlla);
+          });
+          li.appendChild(document.createElement('br')); li.appendChild(b);
+        }
+        lista.appendChild(li);
+      });
+    }
+
+    function controlla() {
+      return fetch(BASE + '/watchlist/richieste', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        nota.hidden = true;
+        var voci = d.richieste || [];
+        disegna(voci);
+        var finitaOra = false, attive = false;
+        voci.forEach(function (v) {
+          var lavora = v.stato !== 'pronto' && v.stato !== 'errore';
+          if (lavora) { attive = true; inCorso[v.id] = true; }
+          else if (inCorso[v.id]) { delete inCorso[v.id]; if (v.stato === 'pronto') { finitaOra = true; } }
+        });
+        if (finitaOra && !attive) { setTimeout(function () { location.reload(); }, 800); return; }
+        clearTimeout(timer);
+        if (attive) { timer = setTimeout(controlla, 4000); }
+      }).catch(function () { nota.hidden = false; });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var titolo = campo.value.trim();
+      if (!titolo) { return; }
+      fetch(BASE + '/watchlist/aggiungi', { method: 'POST', headers: { 'X-Task-Hera': '1', 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({ titolo: titolo }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (!x.ok) { nota.textContent = x.d.error || 'Richiesta non riuscita.'; nota.hidden = false; return; }
+          campo.value = '';
+          controlla();
+        }).catch(function () { nota.textContent = 'Il servizio locale non risponde: apri la pagina da http://127.0.0.1:47815/Watchlist.html.'; nota.hidden = false; });
+    });
+
+    controlla();
+  }());
 </script>
 
 <script>
@@ -2215,24 +2407,62 @@
   // La scelta si ricorda in localStorage, così la tab appuntata la ritrova dopo il reload.
   // Le schede escluse prendono la classe .filtrata e non l'attributo hidden, che è già usato
   // dai pulsanti "Visto" / "Non mi interessa": i due meccanismi non si devono pestare i piedi.
+  //
+  // In più, "★ Solo TOP" e "🏳️‍🌈 Solo LGBT+": si accendono e spengono da soli e si sommano a
+  // "Solo in streaming" (TOP + streaming = i film TOP che si vedono a casa). Con uno dei due acceso
+  // "Già visti" sparisce e le sezioni senza film si nascondono; se non resta niente, lo dice.
+  // Il TOP si ricorda nella stessa memoria di news-cinema ("newscinema-top", per chiave del film),
+  // così le due pagine, aperte dallo stesso indirizzo, vedono gli stessi film TOP.
   (function () {
     var CHIAVE = 'watchlist-filtro';
+    var CHIAVE_TOP = 'newscinema-top';
     var box = document.getElementById('filtri-piattaforme');
     var schede = Array.prototype.slice.call(document.querySelectorAll('article.ticket[data-key]'));
     var sezioni = Array.prototype.slice.call(document.querySelectorAll('section[data-sezione]'));
-    var filtro = { soloStreaming: false, piattaforma: '' };
+    var filtro = { soloStreaming: false, piattaforma: '', soloTop: false, soloLgbt: false };
 
     try {
       var salvato = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
       if (salvato) {
         filtro.soloStreaming = !!salvato.soloStreaming;
         filtro.piattaforma = salvato.piattaforma || '';
+        filtro.soloTop = !!salvato.soloTop;
+        filtro.soloLgbt = !!salvato.soloLgbt;
       }
     } catch (e) { /* storage non disponibile: si parte da "Tutti i film" */ }
 
     function ricorda() {
       try { localStorage.setItem(CHIAVE, JSON.stringify(filtro)); } catch (e) { /* pazienza */ }
     }
+
+    function leggiTop() {
+      try { return JSON.parse(localStorage.getItem(CHIAVE_TOP) || '{}') || {}; } catch (e) { return {}; }
+    }
+    var top = leggiTop();
+    function scriviTop() {
+      try { localStorage.setItem(CHIAVE_TOP, JSON.stringify(top)); } catch (e) { /* storage pieno o privato */ }
+    }
+    function eTop(scheda) { return !!top[scheda.getAttribute('data-key')]; }
+    function eLgbt(scheda) { return !!scheda.querySelector('.ticket-title .lgbt'); }
+
+    // Il pulsante "☆ TOP" in testa ai pulsanti di ogni scheda (anche nell'app, dove Visto non c'è).
+    schede.forEach(function (scheda) {
+      var azioni = scheda.querySelector('.azioni');
+      if (!azioni || azioni.querySelector('button[data-top]')) { return; }
+      var b = document.createElement('button');
+      b.className = 'pulsante pulsante--fantasma pulsante--top';
+      b.type = 'button';
+      b.setAttribute('data-top', '');
+      b.textContent = '☆ TOP';
+      azioni.insertBefore(b, azioni.firstChild);
+    });
+
+    var vuotoSpeciale = document.createElement('p');
+    vuotoSpeciale.className = 'vuoto vuoto-speciale';
+    vuotoSpeciale.hidden = true;
+    var pagina = document.querySelector('main.page');
+    var primaSezione = sezioni[0];
+    if (pagina && primaSezione) { pagina.insertBefore(vuotoSpeciale, primaSezione); }
 
     function piattaformeDi(scheda) {
       return (scheda.getAttribute('data-piattaforme') || '').split('|').filter(Boolean);
@@ -2281,13 +2511,39 @@
     }
 
     function passa(scheda) {
+      if (filtro.soloTop && !eTop(scheda)) { return false; }
+      if (filtro.soloLgbt && !eLgbt(scheda)) { return false; }
       if (!filtro.soloStreaming) { return true; }
       if (scheda.getAttribute('data-streaming') !== '1') { return false; }
       return !filtro.piattaforma || piattaformeDi(scheda).indexOf(filtro.piattaforma) >= 0;
     }
 
+    function disegnaSpeciali() {
+      var nTop = 0;
+      var nLgbt = 0;
+      schede.forEach(function (s) {
+        var t = eTop(s);
+        s.classList.toggle('top', t);
+        var b = s.querySelector('button[data-top]');
+        if (b) { b.textContent = t ? '★ TOP' : '☆ TOP'; b.classList.toggle('scelto', t); }
+        if (s.hidden) { return; }   // chiusi con "Visto": non contano
+        if (t) { nTop += 1; }
+        if (eLgbt(s)) { nLgbt += 1; }
+      });
+      var cTop = document.getElementById('n-top');
+      var cLgbt = document.getElementById('n-lgbt');
+      if (cTop) { cTop.textContent = nTop; }
+      if (cLgbt) { cLgbt.textContent = nLgbt; }
+      var bTop = document.getElementById('solo-top');
+      var bLgbt = document.getElementById('solo-lgbt');
+      if (bTop) { bTop.setAttribute('aria-pressed', String(filtro.soloTop)); }
+      if (bLgbt) { bLgbt.setAttribute('aria-pressed', String(filtro.soloLgbt)); }
+    }
+
     function applica() {
       disegnaPiattaforme();
+      disegnaSpeciali();
+      var speciali = filtro.soloTop || filtro.soloLgbt;
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-filtro]'), function (b) {
         var acceso = (b.getAttribute('data-filtro') === 'streaming') === filtro.soloStreaming;
@@ -2296,12 +2552,13 @@
 
       schede.forEach(function (s) { s.classList.toggle('filtrata', !passa(s)); });
 
+      var totaleVisibili = 0;
       sezioni.forEach(function (sezione) {
         var nome = sezione.getAttribute('data-sezione');
         var conteggio = sezione.querySelector('.conteggio');
         var nota = sezione.querySelector('.vuoto-filtro');
 
-        if (!filtro.soloStreaming) {
+        if (!filtro.soloStreaming && !speciali) {
           sezione.hidden = false;
           if (conteggio) { conteggio.textContent = conteggio.getAttribute('data-originale'); }
           if (nota) { nota.hidden = true; }
@@ -2309,10 +2566,17 @@
         }
 
         var visibili = sezione.querySelectorAll('article.ticket[data-key]:not(.filtrata):not([hidden])').length;
+        if (nome !== 'archiviati') { totaleVisibili += visibili; }
         if (conteggio) { conteggio.textContent = String(visibili); }
 
-        if (nome === 'in-arrivo' || nome === 'archiviati') { sezione.hidden = true; return; }
-        if (nome === 'in-sala') { sezione.hidden = visibili === 0; return; }
+        if (nome === 'archiviati') { sezione.hidden = true; return; }
+        if (nome === 'in-arrivo' && filtro.soloStreaming) { sezione.hidden = true; return; }
+        if (speciali || nome === 'in-sala' || nome === 'in-arrivo') {
+          // Con TOP o LGBT+ acceso le sezioni vuote spariscono: il messaggio generale dice se non resta niente.
+          sezione.hidden = visibili === 0;
+          if (nota) { nota.hidden = true; }
+          return;
+        }
 
         // "In streaming" resta sempre: se è vuota lo dice.
         sezione.hidden = false;
@@ -2332,11 +2596,49 @@
         }
       });
 
+      if (speciali && totaleVisibili === 0) {
+        var cosa = [];
+        if (filtro.soloTop) { cosa.push('segnato ★ TOP'); }
+        if (filtro.soloLgbt) { cosa.push('con 🏳️‍🌈'); }
+        vuotoSpeciale.textContent = 'Nessun film della watchlist ' + cosa.join(' e ')
+          + (filtro.soloStreaming ? ' è in streaming' + (filtro.piattaforma ? ' su ' + filtro.piattaforma : '') : '')
+          + (filtro.soloTop ? '. Premi ☆ TOP su un film, qui o nella rassegna, per ritrovarlo qui.' : '.');
+        vuotoSpeciale.hidden = false;
+      } else {
+        vuotoSpeciale.hidden = true;
+      }
+
       if (typeof aggiornaIndice === 'function') { aggiornaIndice(); }
     }
 
     document.addEventListener('click', function (evento) {
       if (!evento.target.closest) { return; }
+      var bottoneTop = evento.target.closest('button[data-top]');
+      if (bottoneTop) {
+        var scheda = bottoneTop.closest('article.ticket[data-key]');
+        if (!scheda) { return; }
+        var chiave = scheda.getAttribute('data-key');
+        top = leggiTop();   // la rassegna, aperta in un'altra tab, può averlo cambiato
+        if (top[chiave]) { delete top[chiave]; }
+        else { top[chiave] = { titolo: scheda.getAttribute('data-titolo') || '', quando: new Date().toISOString() }; }
+        scriviTop();
+        applica();
+        return;
+      }
+      if (evento.target.closest('#solo-top')) {
+        filtro.soloTop = !filtro.soloTop;
+        ricorda();
+        applica();
+        if (filtro.soloTop) { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        return;
+      }
+      if (evento.target.closest('#solo-lgbt')) {
+        filtro.soloLgbt = !filtro.soloLgbt;
+        ricorda();
+        applica();
+        if (filtro.soloLgbt) { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        return;
+      }
       var bottone = evento.target.closest('[data-filtro]');
       var chip = evento.target.closest('[data-piattaforma]');
       if (bottone) {
@@ -2349,6 +2651,11 @@
       }
       ricorda();
       applica();
+    });
+
+    // Un TOP cambiato nella rassegna aperta in un'altra tab si vede subito anche qui.
+    window.addEventListener('storage', function (evento) {
+      if (evento.key === CHIAVE_TOP) { top = leggiTop(); applica(); }
     });
 
     applica();
