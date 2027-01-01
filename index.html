@@ -150,6 +150,8 @@
   }
 
   .indice .gruppo:first-child { margin-top: 0; }
+  .indice .gruppo { display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+  .indice .gruppo:hover { color: var(--ink); }
 
   .indice a {
     display: flex;
@@ -285,6 +287,20 @@
 
   /* Modulo «Aggiungi un film» nella colonna a sinistra */
   .aggiungi { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .filtri-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); text-align: left; }
+  .filtri-toggle:hover { color: var(--ink); }
+  .filtri.chiuso > :not(.filtri-toggle) { display: none; }
+  .aggiungi-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-align: left; }
+  .aggiungi-toggle:hover { color: var(--ink); }
+  .aggiungi.chiuso > :not(.aggiungi-toggle) { display: none; }
+  .solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* Frecce dei blocchi comprimibili: ▾ aperto, ▸ chiuso */
+  .freccia { display: inline-block; transition: transform 0.15s; font-size: 1.25rem; line-height: 1; font-weight: 700; color: var(--accent); }
+  .aggiungi.chiuso .freccia, .section.chiusa .freccia, .filtri.chiuso .freccia, .indice .gruppo.chiuso .freccia { transform: rotate(-90deg); }
+  .section-head.comprimibile { cursor: pointer; user-select: none; }
+  .section-head .comprimi { border: 0; background: none; cursor: pointer; padding: 0 0.2rem; font: inherit; line-height: 1; }
+  .section.chiusa > :not(.section-head) { display: none; }
+  .section.chiusa .section-head { margin-bottom: 0; }
   .aggiungi label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
   .aggiungi input {
     font: inherit; font-size: 0.9rem; padding: 0.5rem 0.6rem; border: 1px solid var(--ink-soft);
@@ -613,7 +629,7 @@
     <header class="masthead">
       <span class="kicker">Film da vedere · Skill watchlist</span>
       <h1>La mia watchlist</h1>
-      <p class="dateline">Aggiornata il 31 dicembre 2026</p>
+      <p class="dateline">Aggiornata il 1 gennaio 2027</p>
       <div class="barra-testata">
         <a class="pulsante solo-locale" href="NewsCinema.html">&larr; La rassegna di oggi</a>
         <button class="pulsante pulsante--fantasma solo-pubblica" type="button" onclick="location.reload()">Aggiorna</button>
@@ -621,6 +637,7 @@
     </header>
 
     <div class="filtri" id="filtri">
+      <button class="filtri-toggle" type="button" id="filtri-toggle" aria-expanded="true">Filtri<span class="freccia" aria-hidden="true">▾</span></button>
       <div class="filtri-riga filtri-riga--verdi" role="group" aria-label="Quali film mostrare">
         <button class="pulsante pulsante--fantasma" type="button" data-filtro="tutti" aria-pressed="true">Tutti i film</button>
         <button class="pulsante pulsante--fantasma" type="button" data-filtro="streaming" aria-pressed="false">Film in streaming</button>
@@ -634,8 +651,9 @@
       </div>
     </div>
 
-    <form class="aggiungi solo-locale" id="aggiungi" autocomplete="off">
-      <label for="aggiungi-titolo">＋ Aggiungi un film a mano</label>
+    <form class="aggiungi chiuso solo-locale" id="aggiungi" autocomplete="off">
+      <button class="aggiungi-toggle" type="button" id="aggiungi-toggle" aria-expanded="false" aria-controls="aggiungi-titolo">＋ Aggiungi un film a mano<span class="freccia" aria-hidden="true">▾</span></button>
+      <label class="solo-lettori" for="aggiungi-titolo">Aggiungi un film a mano</label>
       <input id="aggiungi-titolo" type="text" maxlength="150" placeholder="Titolo (e anno, se ce ne sono più d'uno)">
       <button class="pulsante" type="submit" id="aggiungi-invia">Cerca e aggiungi</button>
       <p class="suggerimento" id="aggiungi-nota" hidden>Si apre da http://127.0.0.1:47815/Watchlist.html: il servizio locale non risponde.</p>
@@ -653,46 +671,10 @@
   <section class="section" data-sezione="in-sala">
     <div class="section-head">
       <h2>In sala a Roma</h2>
-      <span class="conteggio">13</span>
+      <span class="conteggio">12</span>
       <div class="rule"></div>
     </div>
-        <article class="ticket" data-key="la-bola-negra-2027" data-titolo="La Bola Negra" data-genere="Drammatico / Storico" data-valutazione="★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)" data-streaming="0" data-sala="1" data-piattaforme="">
-      <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="A937uODw02w" data-titolo="La Bola Negra">&#9654; Trailer</button><!-- trailer:fine -->
-        <h3 class="ticket-title">La Bola Negra<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer" aria-label="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer">🏳️‍🌈</span></h3>
-        <span class="genre-badge">Drammatico / Storico</span>
-        
-      </div>
-      <div class="ticket-body">
-        <div class="row row--valutazione">
-          <span class="label">Valutazione</span>
-          <span class="value">★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)</span>
-        </div>
-        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Javier Calvo, Javier Ambrossi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg/500px-M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg"><figcaption><span class="ruolo">Regia</span>Javier Calvo, Javier Ambrossi</figcaption></figure><figure class="person-card"><img class="avatar" alt="Guitarricadelafuente" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg/500px-GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg"><figcaption>Guitarricadelafuente</figcaption></figure><figure class="person-card"><img class="avatar" alt="Penélope Cruz" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Penelope_Cruz_Venice_Film_Festival.jpg/500px-Penelope_Cruz_Venice_Film_Festival.jpg"><figcaption>Penélope Cruz</figcaption></figure><figure class="person-card"><img class="avatar" alt="Glenn Close" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Glenn_Close_TIFF_2025_%28cropped%29.jpg/500px-Glenn_Close_TIFF_2025_%28cropped%29.jpg"><figcaption>Glenn Close</figcaption></figure><figure class="person-card"><img class="avatar" alt="Miguel Bernardeau" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg/500px-Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg"><figcaption>Miguel Bernardeau</figcaption></figure><figure class="person-card"><img class="avatar" alt="Lola Dueñas" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Goyas_2025_-_Lola_Due%C3%B1as_02.jpg/500px-Goyas_2025_-_Lola_Due%C3%B1as_02.jpg"><figcaption>Lola Dueñas</figcaption></figure></div>
-        <div class="row row--trama">
-          <span class="label">Trama</span>
-          <span class="value">Il film parte dalle poche pagine rimaste di «La bola negra», opera teatrale incompiuta di Federico García Lorca, e ne immagina il seguito intrecciando tre storie in tre epoche, il 1932, il 1937 e il 2017, unite dal desiderio, dalla repressione e dalla memoria. La sceneggiatura è di Alberto Conejero. In concorso a Cannes 2026, dove Los Javis hanno condiviso il premio per la regia, ha raccolto sette candidature ai Golden Globe. È uscito in Spagna a settembre e negli Stati Uniti è su Netflix da inizio dicembre; in Italia arriva in sala il 14 gennaio 2027 con Movies Inspired.</span>
-        </div>
-        <div class="row"><p class="filmography"><strong>Del regista:</strong> La llamada (2017), Paquita Salas (serie, 2016), La Mesías (serie, 2023)</p></div>
-        <div class="row">
-          <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
-          <div class="value">
-<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=23236">Quattro Fontane</a><span class="km"></span></li></ul>
-          </div>
-        </div>
-        <div class="row">
-          <span class="label off"><i class="casella off" title="Non in streaming in Italia"></i>Streaming</span>
-          <div class="value">
-<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/la-bola-negra">scheda JustWatch</a></p>
-          </div>
-        </div>
-      </div>
-      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">Recenserie / Hipertextual</span></p>
-      <div class="azioni">
-        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="visto" title="Cliccalo quando hai visto il film: va tra i «Già visti», che puoi rivedere col filtro a sinistra">☐ L'ho già visto</button>
-        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
-      </div>
-    </article>
-    <article class="ticket" data-key="cambiare-l-acqua-ai-fiori-2027" data-titolo="Cambiare l&#x27;acqua ai fiori" data-genere="Drammatico / Mistero" data-valutazione="Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)" data-streaming="0" data-sala="1" data-piattaforme="">
+        <article class="ticket" data-key="cambiare-l-acqua-ai-fiori-2027" data-titolo="Cambiare l&#x27;acqua ai fiori" data-genere="Drammatico / Mistero" data-valutazione="Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="hxIrkL3hcN8" data-titolo="Cambiare l&#x27;acqua ai fiori">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Cambiare l&#x27;acqua ai fiori</h3>
         <span class="genre-badge">Drammatico / Mistero</span>
@@ -712,8 +694,12 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
-<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=23077">Quattro Fontane</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/lux/525/ticket/?idf=23077">Lux</a><span class="km"></span></li></ul>
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/the-space-cinema-moderno/558/ticket/?idf=23077">The Space Cinema Moderno</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/adriano-multisala/467/ticket/?idf=23077">Adriano Multisala</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/atlantic/483/ticket/?idf=23077">Atlantic</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/uci-cinemas-porta-di-roma/4997/ticket/?idf=23077">UCI Cinemas Porta di Roma</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/the-space-cinema-parco-de-medici/557/ticket/?idf=23077">The Space Cinema Parco de&#x27; Medici</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=23077">UCI Cinemas Roma Est</a><span class="km"></span></li></ul>
           </div>
         </div>
         <div class="row">
@@ -749,11 +735,13 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
-<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22881">Farnese</a><span class="km"></span></li>
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/madison/526/ticket/?idf=22881">Madison</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/greenwich/517/ticket/?idf=22881">Greenwich</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22881">Farnese</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/tibur/551/ticket/?idf=22881">Tibur</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/lux/525/ticket/?idf=22881">Lux</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/the-space-cinema-parco-de-medici/557/ticket/?idf=22881">The Space Cinema Parco de&#x27; Medici</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/cineland/495/ticket/?idf=22881">Cineland</a><span class="km"></span></li></ul>
+            <li><a href="https://www.comingsoon.it/cinema/roma/barberini/486/ticket/?idf=22881">Barberini</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/eden/504/ticket/?idf=22881">Eden</a><span class="km"></span></li>
+<li class="cinema-resto">e in altri 5 cinema</li></ul>
           </div>
         </div>
         <div class="row">
@@ -790,8 +778,10 @@
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
 <ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/greenwich/517/ticket/?idf=23000">Greenwich</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=23000">Quattro Fontane</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/tibur/551/ticket/?idf=23000">Tibur</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/giulio-cesare/515/ticket/?idf=23000">Giulio Cesare</a><span class="km"></span></li></ul>
+            <li><a href="https://www.comingsoon.it/cinema/roma/giulio-cesare/515/ticket/?idf=23000">Giulio Cesare</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/alhambra/469/ticket/?idf=23000">Alhambra</a><span class="km"></span></li></ul>
           </div>
         </div>
         <div class="row">
@@ -828,12 +818,12 @@
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
 <ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/nuovo-sacher/532/ticket/?idf=22389">Nuovo Sacher</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/barberini/486/ticket/?idf=22389">Barberini</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=22389">Quattro Fontane</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/eurcine/508/ticket/?idf=22389">Eurcine</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/eden/504/ticket/?idf=22389">Eden</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/mignon/529/ticket/?idf=22389">Mignon</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/giulio-cesare/515/ticket/?idf=22389">Giulio Cesare</a><span class="km"></span></li>
-<li class="cinema-resto">e in altri 1 cinema</li></ul>
+<li class="cinema-resto">e in altri 2 cinema</li></ul>
           </div>
         </div>
         <div class="row">
@@ -869,7 +859,9 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
-<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22877">Farnese</a><span class="km"></span></li></ul>
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22877">Farnese</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/nuovo-olimpia/531/ticket/?idf=22877">Nuovo Olimpia</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/azzurro-scipioni/485/ticket/?idf=22877">Azzurro Scipioni</a><span class="km"></span></li></ul>
           </div>
         </div>
         <div class="row">
@@ -911,7 +903,7 @@
             <li><a href="https://www.comingsoon.it/cinema/roma/intrastevere/520/ticket/?idf=22534">Intrastevere</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22534">Farnese</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/fce-majestic/6301/ticket/?idf=22534">FCE Majestic</a><span class="km"></span></li>
-<li class="cinema-resto">e in altri 20 cinema</li></ul>
+<li class="cinema-resto">e in altri 23 cinema</li></ul>
           </div>
         </div>
         <div class="row">
@@ -927,37 +919,37 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="elsinore-2027" data-titolo="Elsinore" data-genere="Biografico/Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
-      <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="SzopCeFAWF0" data-titolo="Elsinore">&#9654; Trailer</button><!-- trailer:fine -->
-        <h3 class="ticket-title">Elsinore<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80" aria-label="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80">🏳️‍🌈</span></h3>
-        <span class="genre-badge">Biografico/Drammatico</span>
+    <article class="ticket" data-key="mustang-2026" data-titolo="Mustang" data-genere="Documentario" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
+      <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="m9ekWwtrauo" data-titolo="Mustang">&#9654; Trailer</button><!-- trailer:fine -->
+        <h3 class="ticket-title">Mustang</h3>
+        <span class="genre-badge">Documentario</span>
         
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
           <span class="label">Valutazione</span>
-          <span class="value">4/5</span>
+          <span class="value">Non ancora recensito</span>
         </div>
-        <div class="faces"><figure class="person-card dir"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption><span class="ruolo">Regia</span>Simon Stone</figcaption></figure><figure class="person-card"><img class="avatar" alt="Andrew Scott" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Andrew_Scott%2C_BlueMoonBFILFF161025-72_%2854875258361%29_%28cropped%29.jpg/500px-Andrew_Scott%2C_BlueMoonBFILFF161025-72_%2854875258361%29_%28cropped%29.jpg"><figcaption>Andrew Scott</figcaption></figure><figure class="person-card"><img class="avatar" alt="Olivia Colman" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Olivia_Colman_2022_%28cropped_%29.jpg/500px-Olivia_Colman_2022_%28cropped_%29.jpg"><figcaption>Olivia Colman</figcaption></figure><figure class="person-card"><img class="avatar" alt="Billie Piper" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Billie_Piper_-_Los_Angeles_Comic_Con_2025.jpg/500px-Billie_Piper_-_Los_Angeles_Comic_Con_2025.jpg"><figcaption>Billie Piper</figcaption></figure><figure class="person-card"><img class="avatar" alt="Johnny Flynn" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Johnny_Flynn_TIFF_2026_%28cropped%29.jpg/500px-Johnny_Flynn_TIFF_2026_%28cropped%29.jpg"><figcaption>Johnny Flynn</figcaption></figure></div>
+        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Kasia Smutniak" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kasia_Smutniak_2018.jpg/500px-Kasia_Smutniak_2018.jpg"><figcaption><span class="ruolo">Regia</span>Kasia Smutniak</figcaption></figure><figure class="person-card"><img class="avatar" alt="Kasia Smutniak" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kasia_Smutniak_2018.jpg/500px-Kasia_Smutniak_2018.jpg"><figcaption>Kasia Smutniak</figcaption></figure><figure class="person-card"><img class="avatar" alt="Pietro Taricone" src="https://upload.wikimedia.org/wikipedia/it/thumb/7/71/Grande_fratello_-_Taricone.png/500px-Grande_fratello_-_Taricone.png"><figcaption>Pietro Taricone</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Sophie Taricone</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Kunzom</figcaption></figure></div>
         <div class="row row--trama">
           <span class="label">Trama</span>
-          <span class="value">Autunno 1989: l&#x27;attore scozzese Ian Charleson, il volto di Momenti di gloria, ottiene il ruolo di Amleto al National Theatre di Londra mentre è già gravemente malato di AIDS. La sua dottoressa gli vieta un ruolo così faticoso, ma lui decide di andare in scena lo stesso, «meglio morire da Amleto che di AIDS», e regge 24 repliche prima di doversi fermare. Presentato alla Festa del Cinema di Roma dopo il premio del pubblico a Toronto, con Andrew Scott già indicato tra i candidati all&#x27;Oscar come miglior attore. In Italia esce a gennaio 2027 con Lucky Red, che lo ha coprodotto.</span>
+          <span class="value">Nel 2003 Kasia Smutniak e Pietro Taricone partono per il Mustang, una regione remota del Nepal settentrionale dove le strade non esistono, e lì si promettono di tornare un giorno per fare qualcosa che protegga quella cultura. La morte di Taricone lascia la promessa in sospeso. Anni dopo la figlia Sophie ritrova le immagini di quel viaggio e, con la sua voce, ricostruisce oltre vent&#x27;anni di storia familiare, fino alla costruzione di una scuola per i bambini del Mustang. Presentato alla Festa del Cinema di Roma nella sezione Progressive Cinema, esce in sala a novembre con Fandango.</span>
         </div>
-        <div class="row"><p class="filmography"><strong>Del regista:</strong> The Daughter (2015), La nave sepolta (2021)</p></div>
+        <div class="row"><p class="filmography"><strong>Del regista:</strong> Mur (2023)</p></div>
         <div class="row">
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
-<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/quattro-fontane/537/ticket/?idf=23078">Quattro Fontane</a><span class="km"></span></li></ul>
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/azzurro-scipioni/485/ticket/?idf=22796">Azzurro Scipioni</a><span class="km"></span></li></ul>
           </div>
         </div>
         <div class="row">
           <span class="label off"><i class="casella off" title="Non in streaming in Italia"></i>Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/elsinore">scheda JustWatch</a></p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/mustang-2026">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
-      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">Il Fatto Quotidiano</span></p>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
       <div class="azioni">
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="visto" title="Cliccalo quando hai visto il film: va tra i «Già visti», che puoi rivedere col filtro a sinistra">☐ L'ho già visto</button>
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
@@ -983,7 +975,8 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
-<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/tiziano-d-essai/552/ticket/?idf=22777">Tiziano d&#x27;Essai</a><span class="km"></span></li></ul>
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/nuovo-olimpia/531/ticket/?idf=22777">Nuovo Olimpia</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/tiziano-d-essai/552/ticket/?idf=22777">Tiziano d&#x27;Essai</a><span class="km"></span></li></ul>
           </div>
         </div>
         <div class="row">
@@ -1058,8 +1051,7 @@
           <div class="value">
 <ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/madison/526/ticket/?idf=22287">Madison</a><span class="km"></span></li>
             <li><a href="https://www.comingsoon.it/cinema/roma/greenwich/517/ticket/?idf=22287">Greenwich</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22287">Farnese</a><span class="km"></span></li>
-            <li><a href="https://www.comingsoon.it/cinema/roma/adriano-multisala/467/ticket/?idf=22287">Adriano Multisala</a><span class="km"></span></li></ul>
+            <li><a href="https://www.comingsoon.it/cinema/roma/farnese/510/ticket/?idf=22287">Farnese</a><span class="km"></span></li></ul>
           </div>
         </div>
         <div class="row">
@@ -1095,7 +1087,8 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In sala a Roma"></i>Cinema</span>
           <div class="value">
-<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/tiziano-d-essai/552/ticket/?idf=22850">Tiziano d&#x27;Essai</a><span class="km"></span></li></ul>
+<ul class="cinema">            <li><a href="https://www.comingsoon.it/cinema/roma/don-bosco/501/ticket/?idf=22850">Don Bosco</a><span class="km"></span></li>
+            <li><a href="https://www.comingsoon.it/cinema/roma/tiziano-d-essai/552/ticket/?idf=22850">Tiziano d&#x27;Essai</a><span class="km"></span></li></ul>
           </div>
         </div>
         <div class="row">
@@ -1156,7 +1149,7 @@
       <span class="conteggio">10</span>
       <div class="rule"></div>
     </div>
-        <article class="ticket" data-key="digger-2026" data-titolo="Digger" data-genere="Commedia / Drammatico" data-valutazione="3/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
+        <article class="ticket" data-key="digger-2026" data-titolo="Digger" data-genere="Commedia / Drammatico" data-valutazione="3/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV|Timvision">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="A3984R3krZw" data-titolo="Digger">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Digger</h3>
         <span class="genre-badge">Commedia / Drammatico</span>
@@ -1182,7 +1175,7 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In streaming in Italia"></i>Streaming</span>
           <div class="value">
-<ul class="cinema"><li class="novita">Novità: in streaming dal 31 dicembre</li><li><a href="https://tv.apple.com/it/movie/digger/umc.cmc.65rojvduq1urqor9zvraro48w?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6834037085">Apple TV Store</a><span class="km">acquisto 13,99 €</span></li><li><a href="https://it.chili.com/content/digger-2026/917480ed-1f15-4b40-bf85-fe0b6f116b24">CHILI</a><span class="km">acquisto 14,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.adcf011f-ff5e-4192-bdb2-2385f40136dc">Prime Video Store</a><span class="km">acquisto 13,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/digger">Rakuten TV</a><span class="km">acquisto 14,99 €</span></li></ul>
+<ul class="cinema"><li class="novita">Novità: in streaming dal 31 dicembre</li><li><a href="https://tv.apple.com/it/movie/digger/umc.cmc.65rojvduq1urqor9zvraro48w?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6834037085">Apple TV Store</a><span class="km">acquisto 13,99 €</span></li><li><a href="https://it.chili.com/content/digger-2026/917480ed-1f15-4b40-bf85-fe0b6f116b24">CHILI</a><span class="km">acquisto 14,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.adcf011f-ff5e-4192-bdb2-2385f40136dc">Prime Video Store</a><span class="km">acquisto 13,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/digger">Rakuten TV</a><span class="km">acquisto 14,99 €</span></li><li><a href="https://www.timvision.it/h/TVOD60239256_92900100?autoplay=true&amp;utm_source=googleAssistant&amp;utm_medium=app-to-app">Timvision</a><span class="km">acquisto 14,90 €</span></li></ul>
           </div>
         </div>
       </div>
@@ -1218,7 +1211,7 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In streaming in Italia"></i>Streaming</span>
           <div class="value">
-<ul class="cinema"><li class="novita">Novità: in streaming dal 24 dicembre</li><li><a href="https://tv.apple.com/it/movie/the-echo-chamber/umc.cmc.2ilxpeywyz8pludh2w462jen1?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6839573968">Apple TV Store</a><span class="km">noleggio 4,99 € · acquisto 9,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/the-echo-chamber">Rakuten TV</a><span class="km">noleggio 4,99 € · acquisto 9,99 €</span></li></ul>
+<ul class="cinema"><li><a href="https://tv.apple.com/it/movie/the-echo-chamber/umc.cmc.2ilxpeywyz8pludh2w462jen1?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6839573968">Apple TV Store</a><span class="km">noleggio 4,99 € · acquisto 9,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/the-echo-chamber">Rakuten TV</a><span class="km">noleggio 4,99 € · acquisto 9,99 €</span></li></ul>
           </div>
         </div>
       </div>
@@ -1290,7 +1283,7 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In streaming in Italia"></i>Streaming</span>
           <div class="value">
-<ul class="cinema"><li><a href="https://tv.apple.com/it/movie/santiago-un-cammino-per-ricominciare/umc.cmc.7krd861h7jcmep0ivzyy88gdo?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6848573092">Apple TV Store</a><span class="km">noleggio 4,99 € · acquisto 9,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.c7bb48c7-dfc1-49eb-b982-5c60c06c82cd">Prime Video Store</a><span class="km">noleggio 3,99 € · acquisto 7,99 €</span></li></ul>
+<ul class="cinema"><li><a href="https://tv.apple.com/it/movie/santiago-un-cammino-per-ricominciare/umc.cmc.454t386of28e2x2g58f4l0bbi?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6848573092">Apple TV Store</a><span class="km">noleggio 4,99 € · acquisto 9,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.c7bb48c7-dfc1-49eb-b982-5c60c06c82cd">Prime Video Store</a><span class="km">noleggio 3,99 € · acquisto 7,99 €</span></li></ul>
           </div>
         </div>
       </div>
@@ -1300,7 +1293,7 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="the-invite-il-piacere-e-tutto-nostro-2026" data-titolo="The Invite – Il piacere è tutto nostro" data-genere="Commedia / Drammatico" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="Prime Video Store|Rakuten TV|Apple TV Store|CHILI">
+    <article class="ticket" data-key="the-invite-il-piacere-e-tutto-nostro-2026" data-titolo="The Invite – Il piacere è tutto nostro" data-genere="Commedia / Drammatico" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="CHILI|Prime Video Store|Rakuten TV|Apple TV Store">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="xVn866BbWAU" data-titolo="The Invite – Il piacere è tutto nostro">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">The Invite – Il piacere è tutto nostro<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Pína, la vicina, si dice bi-curiosa e bacia Angela durante la proposta di sesso di gruppo; anche Angela ne è attratta" aria-label="Storia o dinamiche LGBT+: Pína, la vicina, si dice bi-curiosa e bacia Angela durante la proposta di sesso di gruppo; anche Angela ne è attratta">🏳️‍🌈</span></h3>
         <span class="genre-badge">Commedia / Drammatico</span>
@@ -1326,7 +1319,7 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In streaming in Italia"></i>Streaming</span>
           <div class="value">
-<ul class="cinema"><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.37ee30c1-18b4-4f8e-a9d2-7651dbecfbec">Prime Video Store</a><span class="km">noleggio 7,99 € · acquisto 11,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/the-invite-il-piacere-e-tutto-nostro">Rakuten TV</a><span class="km">noleggio 7,99 € · acquisto 14,99 €</span></li><li><a href="https://tv.apple.com/it/movie/the-invite---il-piacere-e-tutto-nostro/umc.cmc.3sbug5lvmkkj1z2j3myx2g7wd?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6841505940">Apple TV Store</a><span class="km">acquisto 13,99 €</span></li><li><a href="https://it.chili.com/content/the-invite-il-piacere-e-tutto-nostro-2026/5104f7bb-6686-4333-ad08-e2322c5be715">CHILI</a><span class="km">acquisto 14,99 €</span></li></ul>
+<ul class="cinema"><li><a href="https://it.chili.com/content/the-invite-il-piacere-e-tutto-nostro-2026/5104f7bb-6686-4333-ad08-e2322c5be715">CHILI</a><span class="km">noleggio 7,99 € · acquisto 14,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.37ee30c1-18b4-4f8e-a9d2-7651dbecfbec">Prime Video Store</a><span class="km">noleggio 7,99 € · acquisto 11,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/the-invite-il-piacere-e-tutto-nostro">Rakuten TV</a><span class="km">noleggio 7,99 € · acquisto 14,99 €</span></li><li><a href="https://tv.apple.com/it/movie/the-invite---il-piacere-e-tutto-nostro/umc.cmc.3sbug5lvmkkj1z2j3myx2g7wd?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6841505940">Apple TV Store</a><span class="km">acquisto 13,99 €</span></li></ul>
           </div>
         </div>
       </div>
@@ -1521,7 +1514,7 @@
   <section class="section" data-sezione="in-arrivo">
     <div class="section-head">
       <h2>In arrivo</h2>
-      <span class="conteggio">18</span>
+      <span class="conteggio">19</span>
       <div class="rule"></div>
     </div>
         <article class="ticket" data-key="follemente-capitolo-secondo-2027" data-titolo="Follemente – Capitolo Secondo" data-genere="Commedia / Sentimentale" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
@@ -1555,6 +1548,42 @@
         </div>
       </div>
       <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">ComingSoon.it, Cinefilos, Fortune Italia</span></p>
+      <div class="azioni">
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="visto" title="Cliccalo quando hai visto il film: va tra i «Già visti», che puoi rivedere col filtro a sinistra">☐ L'ho già visto</button>
+        <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
+      </div>
+    </article>
+    <article class="ticket" data-key="la-bola-negra-2027" data-titolo="La Bola Negra" data-genere="Drammatico / Storico" data-valutazione="★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)" data-streaming="0" data-sala="0" data-piattaforme="">
+      <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="A937uODw02w" data-titolo="La Bola Negra">&#9654; Trailer</button><!-- trailer:fine -->
+        <h3 class="ticket-title">La Bola Negra<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer" aria-label="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer">🏳️‍🌈</span></h3>
+        <span class="genre-badge">Drammatico / Storico</span>
+        
+      </div>
+      <div class="ticket-body">
+        <div class="row row--valutazione">
+          <span class="label">Valutazione</span>
+          <span class="value">★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)</span>
+        </div>
+        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Javier Calvo, Javier Ambrossi" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg/500px-M%C3%A1laga_Film_Festival_2026_-_Javier_Calvo_-_1_%28cropped%29.jpg"><figcaption><span class="ruolo">Regia</span>Javier Calvo, Javier Ambrossi</figcaption></figure><figure class="person-card"><img class="avatar" alt="Guitarricadelafuente" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg/500px-GUITARRICADELAFUENTE_at_2026_Montreux_Jazz_Festival-1.jpg"><figcaption>Guitarricadelafuente</figcaption></figure><figure class="person-card"><img class="avatar" alt="Penélope Cruz" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Penelope_Cruz_Venice_Film_Festival.jpg/500px-Penelope_Cruz_Venice_Film_Festival.jpg"><figcaption>Penélope Cruz</figcaption></figure><figure class="person-card"><img class="avatar" alt="Glenn Close" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Glenn_Close_TIFF_2025_%28cropped%29.jpg/500px-Glenn_Close_TIFF_2025_%28cropped%29.jpg"><figcaption>Glenn Close</figcaption></figure><figure class="person-card"><img class="avatar" alt="Miguel Bernardeau" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg/500px-Miguel_Bernardeau_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg"><figcaption>Miguel Bernardeau</figcaption></figure><figure class="person-card"><img class="avatar" alt="Lola Dueñas" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Goyas_2025_-_Lola_Due%C3%B1as_02.jpg/500px-Goyas_2025_-_Lola_Due%C3%B1as_02.jpg"><figcaption>Lola Dueñas</figcaption></figure></div>
+        <div class="row row--trama">
+          <span class="label">Trama</span>
+          <span class="value">Il film parte dalle poche pagine rimaste di «La bola negra», opera teatrale incompiuta di Federico García Lorca, e ne immagina il seguito intrecciando tre storie in tre epoche, il 1932, il 1937 e il 2017, unite dal desiderio, dalla repressione e dalla memoria. La sceneggiatura è di Alberto Conejero. In concorso a Cannes 2026, dove Los Javis hanno condiviso il premio per la regia, ha raccolto sette candidature ai Golden Globe. È uscito in Spagna a settembre e negli Stati Uniti è su Netflix da inizio dicembre; in Italia arriva in sala il 14 gennaio 2027 con Movies Inspired.</span>
+        </div>
+        <div class="row"><p class="filmography"><strong>Del regista:</strong> La llamada (2017), Paquita Salas (serie, 2016), La Mesías (serie, 2023)</p></div>
+        <div class="row">
+          <span class="label off"><i class="casella off" title="Non in sala a Roma"></i>Cinema</span>
+          <div class="value">
+<p class="cinema-nota">In uscita il 2027-01-14</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label off"><i class="casella off" title="Non in streaming in Italia"></i>Streaming</span>
+          <div class="value">
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/la-bola-negra">scheda JustWatch</a></p>
+          </div>
+        </div>
+      </div>
+      <p class="source">Salvato il 2026-12-31 — dalla rassegna di <span class="name">Recenserie / Hipertextual</span></p>
       <div class="azioni">
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="visto" title="Cliccalo quando hai visto il film: va tra i «Già visti», che puoi rivedere col filtro a sinistra">☐ L'ho già visto</button>
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
@@ -1812,37 +1841,37 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="mustang-2026" data-titolo="Mustang" data-genere="Documentario" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
-      <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="m9ekWwtrauo" data-titolo="Mustang">&#9654; Trailer</button><!-- trailer:fine -->
-        <h3 class="ticket-title">Mustang</h3>
-        <span class="genre-badge">Documentario</span>
+    <article class="ticket" data-key="elsinore-2027" data-titolo="Elsinore" data-genere="Biografico/Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="0" data-piattaforme="">
+      <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="SzopCeFAWF0" data-titolo="Elsinore">&#9654; Trailer</button><!-- trailer:fine -->
+        <h3 class="ticket-title">Elsinore<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80" aria-label="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80">🏳️‍🌈</span></h3>
+        <span class="genre-badge">Biografico/Drammatico</span>
         
       </div>
       <div class="ticket-body">
         <div class="row row--valutazione">
           <span class="label">Valutazione</span>
-          <span class="value">Non ancora recensito</span>
+          <span class="value">4/5</span>
         </div>
-        <div class="faces"><figure class="person-card dir"><img class="avatar" alt="Kasia Smutniak" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kasia_Smutniak_2018.jpg/500px-Kasia_Smutniak_2018.jpg"><figcaption><span class="ruolo">Regia</span>Kasia Smutniak</figcaption></figure><figure class="person-card"><img class="avatar" alt="Kasia Smutniak" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Kasia_Smutniak_2018.jpg/500px-Kasia_Smutniak_2018.jpg"><figcaption>Kasia Smutniak</figcaption></figure><figure class="person-card"><img class="avatar" alt="Pietro Taricone" src="https://upload.wikimedia.org/wikipedia/it/thumb/7/71/Grande_fratello_-_Taricone.png/500px-Grande_fratello_-_Taricone.png"><figcaption>Pietro Taricone</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Sophie Taricone</figcaption></figure><figure class="person-card"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption>Kunzom</figcaption></figure></div>
+        <div class="faces"><figure class="person-card dir"><span class="avatar avatar--vuoto" aria-hidden="true"></span><figcaption><span class="ruolo">Regia</span>Simon Stone</figcaption></figure><figure class="person-card"><img class="avatar" alt="Andrew Scott" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Andrew_Scott%2C_BlueMoonBFILFF161025-72_%2854875258361%29_%28cropped%29.jpg/500px-Andrew_Scott%2C_BlueMoonBFILFF161025-72_%2854875258361%29_%28cropped%29.jpg"><figcaption>Andrew Scott</figcaption></figure><figure class="person-card"><img class="avatar" alt="Olivia Colman" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Olivia_Colman_2022_%28cropped_%29.jpg/500px-Olivia_Colman_2022_%28cropped_%29.jpg"><figcaption>Olivia Colman</figcaption></figure><figure class="person-card"><img class="avatar" alt="Billie Piper" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Billie_Piper_-_Los_Angeles_Comic_Con_2025.jpg/500px-Billie_Piper_-_Los_Angeles_Comic_Con_2025.jpg"><figcaption>Billie Piper</figcaption></figure><figure class="person-card"><img class="avatar" alt="Johnny Flynn" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Johnny_Flynn_TIFF_2026_%28cropped%29.jpg/500px-Johnny_Flynn_TIFF_2026_%28cropped%29.jpg"><figcaption>Johnny Flynn</figcaption></figure></div>
         <div class="row row--trama">
           <span class="label">Trama</span>
-          <span class="value">Nel 2003 Kasia Smutniak e Pietro Taricone partono per il Mustang, una regione remota del Nepal settentrionale dove le strade non esistono, e lì si promettono di tornare un giorno per fare qualcosa che protegga quella cultura. La morte di Taricone lascia la promessa in sospeso. Anni dopo la figlia Sophie ritrova le immagini di quel viaggio e, con la sua voce, ricostruisce oltre vent&#x27;anni di storia familiare, fino alla costruzione di una scuola per i bambini del Mustang. Presentato alla Festa del Cinema di Roma nella sezione Progressive Cinema, esce in sala a novembre con Fandango.</span>
+          <span class="value">Autunno 1989: l&#x27;attore scozzese Ian Charleson, il volto di Momenti di gloria, ottiene il ruolo di Amleto al National Theatre di Londra mentre è già gravemente malato di AIDS. La sua dottoressa gli vieta un ruolo così faticoso, ma lui decide di andare in scena lo stesso, «meglio morire da Amleto che di AIDS», e regge 24 repliche prima di doversi fermare. Presentato alla Festa del Cinema di Roma dopo il premio del pubblico a Toronto, con Andrew Scott già indicato tra i candidati all&#x27;Oscar come miglior attore. In Italia esce a gennaio 2027 con Lucky Red, che lo ha coprodotto.</span>
         </div>
-        <div class="row"><p class="filmography"><strong>Del regista:</strong> Mur (2023)</p></div>
+        <div class="row"><p class="filmography"><strong>Del regista:</strong> The Daughter (2015), La nave sepolta (2021)</p></div>
         <div class="row">
           <span class="label off"><i class="casella off" title="Non in sala a Roma"></i>Cinema</span>
           <div class="value">
-<p class="cinema-nota">Non in sala a Roma in questo momento</p>
+<p class="cinema-nota">In uscita il 2027-01-28</p>
           </div>
         </div>
         <div class="row">
           <span class="label off"><i class="casella off" title="Non in streaming in Italia"></i>Streaming</span>
           <div class="value">
-<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/mustang-2026">scheda JustWatch</a></p>
+<p class="cinema-nota">Non ancora disponibile in Italia — <a href="https://www.justwatch.com/it/film/elsinore">scheda JustWatch</a></p>
           </div>
         </div>
       </div>
-      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">ComingSoon.it</span></p>
+      <p class="source">Salvato il 2026-10-21 — dalla rassegna di <span class="name">Il Fatto Quotidiano</span></p>
       <div class="azioni">
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="visto" title="Cliccalo quando hai visto il film: va tra i «Già visti», che puoi rivedere col filtro a sinistra">☐ L'ho già visto</button>
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
@@ -2191,7 +2220,7 @@
   </section>
 
   <footer>
-    <p class="stamp">Watchlist aggiornata il 31 dicembre 2026</p>
+    <p class="stamp">Watchlist aggiornata il 1 gennaio 2027</p>
     <p class="salva-fondo solo-locale">
       <button class="pulsante pulsante--fantasma" type="button" id="salva-ora" title="Scarica subito il file con i «visto» e «non mi interessa» appena segnati, senza aspettare il salvataggio automatico">Salva ora</button>
       <span class="salvataggio" id="ultimo-salvataggio"></span>
@@ -2240,9 +2269,13 @@
 
   // L'indice a sinistra: un gruppo per sezione, una voce per film visibile in questo momento
   // (non chiuso con "Visto" e non escluso dal filtro). Lo richiama il filtro a ogni cambio.
+  var indiceChiusi = {};
   function aggiornaIndice() {
     var nav = document.getElementById('indice');
     if (!nav) { return; }
+    // Ogni gruppo (In sala a Roma, In streaming, In arrivo) si comprime da solo con il suo triangolino.
+    // Lo stato sta in memoria (indiceChiusi, true = chiuso): dopo un reload è tutto aperto.
+    var chiusi = indiceChiusi;
     nav.textContent = '';
     var numero = 0;
     Array.prototype.forEach.call(document.querySelectorAll('section[data-sezione]'), function (sezione) {
@@ -2254,13 +2287,28 @@
       var gruppo = document.createElement('div');
       gruppo.className = 'gruppo';
       var titoloSezione = sezione.querySelector('h2');
-      gruppo.textContent = titoloSezione ? titoloSezione.textContent : '';
+      var nomeSezione = sezione.getAttribute('data-sezione');
+      var chiuso = !!chiusi[nomeSezione];
+      gruppo.classList.toggle('chiuso', chiuso);
+      gruppo.setAttribute('role', 'button');
+      gruppo.setAttribute('aria-expanded', String(!chiuso));
+      gruppo.appendChild(document.createTextNode(titoloSezione ? titoloSezione.textContent : ''));
+      var fr = document.createElement('span');
+      fr.className = 'freccia';
+      fr.setAttribute('aria-hidden', 'true');
+      fr.textContent = '▾';
+      gruppo.appendChild(fr);
+      gruppo.addEventListener('click', function () {
+        chiusi[nomeSezione] = !chiusi[nomeSezione];
+        aggiornaIndice();
+      });
       nav.appendChild(gruppo);
       schede.forEach(function (scheda) {
         if (!scheda.id) { scheda.id = 'film-' + scheda.getAttribute('data-key'); }
         var titolo = scheda.querySelector('.ticket-title');
         if (!titolo) { return; }
         numero += 1;
+        if (chiuso) { return; }   // gruppo chiuso: la numerazione prosegue, le voci non si mostrano
         var voce = document.createElement('a');
         voce.href = '#' + scheda.id;
         var n = document.createElement('span');
@@ -2274,6 +2322,93 @@
 </script>
 
 <script>
+  // Blocchi comprimibili: il modulo «Aggiungi un film a mano» (chiuso di default) e le sezioni «In sala»,
+  // «In streaming» e «In arrivo» (aperte di default). Lo stato, con il reload, torna al predefinito. Chiave
+  // in memoria (non si ricorda dopo il reload): { "aggiungi": true|false, "in-sala": true|false, ... } dove true = chiuso.
+  // Cliccando una voce dell'indice (o «Vai alla scheda») la sezione che contiene il film si riapre da sola.
+  var apriSezioneDi;
+  (function () {
+    // Lo stato vive solo nella pagina aperta: a ogni caricamento (o reload) tutto è aperto,
+    // tranne «Aggiungi un film a mano», che parte chiuso.
+    var stato = {};
+    function ricorda() { /* niente da salvare: a ogni reload si riparte da zero */ }
+
+    var form = document.getElementById('aggiungi');
+    var bForm = document.getElementById('aggiungi-toggle');
+    function disegnaForm() {
+      if (!form || !bForm) { return; }
+      var chiuso = stato.aggiungi !== false;   // se non si è mai scelto: chiuso
+      form.classList.toggle('chiuso', chiuso);
+      bForm.setAttribute('aria-expanded', String(!chiuso));
+    }
+    if (bForm) {
+      bForm.addEventListener('click', function () {
+        stato.aggiungi = form.classList.contains('chiuso') ? false : true;
+        ricorda(); disegnaForm();
+        if (stato.aggiungi === false) { var c = document.getElementById('aggiungi-titolo'); if (c) { c.focus(); } }
+      });
+      disegnaForm();
+    }
+
+    // Filtri nella colonna a sinistra: aperti di default.
+    [['filtri', document.getElementById('filtri'), document.getElementById('filtri-toggle')]].forEach(function (x) {
+      var nome = x[0], blocco = x[1], bott = x[2];
+      if (!blocco || !bott) { return; }
+      function disegna() {
+        var chiuso = !!stato[nome];
+        blocco.classList.toggle('chiuso', chiuso);
+        bott.setAttribute('aria-expanded', String(!chiuso));
+      }
+      bott.addEventListener('click', function () { stato[nome] = !stato[nome]; ricorda(); disegna(); });
+      disegna();
+    });
+
+    var sezioni = ['in-sala', 'in-streaming', 'in-arrivo'].map(function (nome) {
+      return document.querySelector('section[data-sezione="' + nome + '"]');
+    }).filter(Boolean);
+    function disegnaSezione(sez) {
+      var chiusa = !!stato[sez.getAttribute('data-sezione')];
+      sez.classList.toggle('chiusa', chiusa);
+      var b = sez.querySelector('.comprimi');
+      if (b) { b.setAttribute('aria-expanded', String(!chiusa)); }
+    }
+    sezioni.forEach(function (sez) {
+      var testa = sez.querySelector('.section-head');
+      if (!testa) { return; }
+      testa.classList.add('comprimibile');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'comprimi';
+      b.title = 'Comprimi o espandi la sezione';
+      b.innerHTML = '<span class="freccia" aria-hidden="true">▾</span>';
+      testa.appendChild(b);
+      testa.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a')) { return; }
+        var nome = sez.getAttribute('data-sezione');
+        stato[nome] = !stato[nome];
+        ricorda(); disegnaSezione(sez);
+      });
+      disegnaSezione(sez);
+    });
+
+    apriSezioneDi = function (el) {
+      var sez = el && el.closest ? el.closest('section[data-sezione]') : null;
+      if (sez && sez.classList.contains('chiusa')) {
+        stato[sez.getAttribute('data-sezione')] = false;
+        ricorda(); disegnaSezione(sez);
+      }
+    };
+    var nav = document.getElementById('indice');
+    if (nav) {
+      nav.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!a) { return; }
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el) { apriSezioneDi(el); }
+      });
+    }
+  }());
+
   // Aggiunta a mano di un film: il titolo va al servizio locale (task-hera, porta 47815), che chiede a Claude
   // di cercare la scheda, la versa in archivio con origine "manuale" e rilancia watchlist.py per cinema e streaming.
   // Qui si mostra solo l'avanzamento e, a lavoro finito, si ricarica la pagina.
@@ -2314,6 +2449,7 @@
             var tit = sez && sez.querySelector('h2');
             vai.textContent = '→ Vai alla scheda' + (tit ? ' (in «' + tit.textContent + '»)' : '');
             vai.addEventListener('click', function () {
+              if (typeof apriSezioneDi === 'function') { apriSezioneDi(scheda); }
               scheda.scrollIntoView({ behavior: 'smooth', block: 'start' });
               scheda.classList.remove('evidenzia'); void scheda.offsetWidth; scheda.classList.add('evidenzia');
             });
