@@ -515,6 +515,13 @@
   .archivio .vuoto { padding: 0.75rem 0; }
 
   .ticket.filtrata { display: none; }
+  /* Streaming gratis: scheda con bordo e fondo verdi, badge accanto al titolo, piattaforma evidenziata */
+  .ticket.gratis { border-left: 4px solid #2E9E5B; padding-left: 1.1rem; background-image: linear-gradient(90deg, rgba(46,158,91,0.09), rgba(46,158,91,0) 45%); }
+  .ticket.gratis.top { border-left-color: var(--gold); }
+  .badge-gratis { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; background: #2E9E5B; border-radius: 999px; padding: 0.18rem 0.6rem; white-space: nowrap; }
+  .cinema li.gratis { background: rgba(46,158,91,0.12); border-radius: 0.3rem; padding: 0.25rem 0.5rem; margin: 0.1rem 0; }
+  .cinema li.gratis > a { font-weight: 700; color: #1F7A44; }
+  .tag-gratis { margin-left: 0.5rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #1F7A44; }
 
   /* ---- Footer ---- */
 
@@ -642,6 +649,7 @@
         <button class="pulsante pulsante--fantasma" type="button" data-filtro="tutti" aria-pressed="true">Tutti i film</button>
         <button class="pulsante pulsante--fantasma" type="button" data-filtro="streaming" aria-pressed="false">Film in streaming</button>
         <button class="pulsante pulsante--fantasma" type="button" data-filtro="sala" aria-pressed="false">Film in sala</button>
+        <button class="pulsante pulsante--fantasma" type="button" data-filtro="gratis" aria-pressed="false" title="Film che puoi vedere subito con un abbonamento o gratis, senza noleggiare né comprare">Streaming gratis<span class="n-filtro" id="n-gratis">0</span></button>
       </div>
       <div class="filtri-riga" id="filtri-piattaforme" role="group" aria-label="Piattaforma" hidden></div>
       <div class="filtri-riga filtri-riga--azzurri" role="group" aria-label="Filtri aggiuntivi">
@@ -674,10 +682,11 @@
       <span class="conteggio">12</span>
       <div class="rule"></div>
     </div>
-        <article class="ticket" data-key="cambiare-l-acqua-ai-fiori-2027" data-titolo="Cambiare l&#x27;acqua ai fiori" data-genere="Drammatico / Mistero" data-valutazione="Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)" data-streaming="0" data-sala="1" data-piattaforme="">
+        <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="cambiare-l-acqua-ai-fiori-2027" data-titolo="Cambiare l&#x27;acqua ai fiori" data-genere="Drammatico / Mistero" data-valutazione="Voto non reperito (recensione di ComingSoon.it disponibile; film già uscito in Francia il 9 dicembre)" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="hxIrkL3hcN8" data-titolo="Cambiare l&#x27;acqua ai fiori">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Cambiare l&#x27;acqua ai fiori</h3>
         <span class="genre-badge">Drammatico / Mistero</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -715,10 +724,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="the-debut-la-grande-occasione-2027" data-titolo="The Debut – La grande occasione" data-genere="Commedia / Drammatico" data-valutazione="4/5 (Time Out 5/5, Movieplayer 4/5, MYmovies 3,3/5; Rotten Tomatoes: «una gemma graffiante»)" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="the-debut-la-grande-occasione-2027" data-titolo="The Debut – La grande occasione" data-genere="Commedia / Drammatico" data-valutazione="4/5 (Time Out 5/5, Movieplayer 4/5, MYmovies 3,3/5; Rotten Tomatoes: «una gemma graffiante»)" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="QWajb6E2-XI" data-titolo="The Debut – La grande occasione">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">The Debut – La grande occasione</h3>
         <span class="genre-badge">Commedia / Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -757,10 +767,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="i-swear-e-piu-forte-di-me-2026" data-titolo="I Swear – È più forte di me" data-genere="Biografico / Drammatico / Commedia" data-valutazione="4/5 (97% su Rotten Tomatoes; Robert Aramayo premiato con il BAFTA come miglior attore)" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="i-swear-e-piu-forte-di-me-2026" data-titolo="I Swear – È più forte di me" data-genere="Biografico / Drammatico / Commedia" data-valutazione="4/5 (97% su Rotten Tomatoes; Robert Aramayo premiato con il BAFTA come miglior attore)" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="3j6-6yr1YlU" data-titolo="I Swear – È più forte di me">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">I Swear – È più forte di me</h3>
         <span class="genre-badge">Biografico / Drammatico / Commedia</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -797,10 +808,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="succedera-questa-notte-2026" data-titolo="Succederà questa notte" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="succedera-questa-notte-2026" data-titolo="Succederà questa notte" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="f4z6pq2tCjM" data-titolo="Succederà questa notte">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Succederà questa notte</h3>
         <span class="genre-badge">Drammatico/Sentimentale</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -839,10 +851,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="club-kid-2026" data-titolo="Club Kid" data-genere="Commedia/Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="club-kid-2026" data-titolo="Club Kid" data-genere="Commedia/Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="51EPh6iX0E0" data-titolo="Club Kid">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Club Kid<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Il protagonista è un PR gay della notte newyorkese che scopre di avere un figlio; il film racconta la scena queer di New York" aria-label="Storia o dinamiche LGBT+: Il protagonista è un PR gay della notte newyorkese che scopre di avere un figlio; il film racconta la scena queer di New York">🏳️‍🌈</span></h3>
         <span class="genre-badge">Commedia/Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -877,10 +890,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="nella-gioia-e-nel-dolore-2026" data-titolo="Nella gioia e nel dolore" data-genere="Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="nella-gioia-e-nel-dolore-2026" data-titolo="Nella gioia e nel dolore" data-genere="Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="McvUAvR4bbg" data-titolo="Nella gioia e nel dolore">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Nella gioia e nel dolore<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Fra gli amici della protagonista c&#x27;è una coppia gay sempre in lite" aria-label="Storia o dinamiche LGBT+: Fra gli amici della protagonista c&#x27;è una coppia gay sempre in lite">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -919,10 +933,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="mustang-2026" data-titolo="Mustang" data-genere="Documentario" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="mustang-2026" data-titolo="Mustang" data-genere="Documentario" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="m9ekWwtrauo" data-titolo="Mustang">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Mustang</h3>
         <span class="genre-badge">Documentario</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -955,10 +970,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="minotaur-2026" data-titolo="Minotaur" data-genere="Drammatico/Thriller" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="minotaur-2026" data-titolo="Minotaur" data-genere="Drammatico/Thriller" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="kwENtx1ATYA" data-titolo="Minotaur">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Minotaur</h3>
         <span class="genre-badge">Drammatico/Thriller</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -992,10 +1008,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="dio-ride-2026" data-titolo="Dio ride" data-genere="Commedia / Storico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="dio-ride-2026" data-titolo="Dio ride" data-genere="Commedia / Storico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="GyQz-5xlIsc" data-titolo="Dio ride">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Dio ride</h3>
         <span class="genre-badge">Commedia / Storico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1029,10 +1046,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="wild-horse-nine-2026" data-titolo="Wild Horse Nine" data-genere="Commedia nera / Spionaggio" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="wild-horse-nine-2026" data-titolo="Wild Horse Nine" data-genere="Commedia nera / Spionaggio" data-valutazione="4/5" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="hGZB_iWskAY" data-titolo="Wild Horse Nine">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Wild Horse Nine</h3>
         <span class="genre-badge">Commedia nera / Spionaggio</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1067,10 +1085,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="il-rumore-delle-cose-nuove-2026" data-titolo="Il rumore delle cose nuove" data-genere="Commedia / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="il-rumore-delle-cose-nuove-2026" data-titolo="Il rumore delle cose nuove" data-genere="Commedia / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="KKWO4jLB24U" data-titolo="Il rumore delle cose nuove">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Il rumore delle cose nuove</h3>
         <span class="genre-badge">Commedia / Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1104,10 +1123,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="fjord-2026" data-titolo="Fjord" data-genere="Drammatico / Thriller" data-valutazione="4,5/5" data-streaming="0" data-sala="1" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="fjord-2026" data-titolo="Fjord" data-genere="Drammatico / Thriller" data-valutazione="4,5/5" data-streaming="0" data-sala="1" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="AAeN3B_tOI4" data-titolo="Fjord">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Fjord</h3>
         <span class="genre-badge">Drammatico / Thriller</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1149,10 +1169,11 @@
       <span class="conteggio">10</span>
       <div class="rule"></div>
     </div>
-        <article class="ticket" data-key="digger-2026" data-titolo="Digger" data-genere="Commedia / Drammatico" data-valutazione="3/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV|Timvision">
+        <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="digger-2026" data-titolo="Digger" data-genere="Commedia / Drammatico" data-valutazione="3/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV|Timvision">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="A3984R3krZw" data-titolo="Digger">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Digger</h3>
         <span class="genre-badge">Commedia / Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1185,10 +1206,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="the-echo-chamber-2026" data-titolo="The Echo Chamber" data-genere="Drammatico / Sentimentale" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Rakuten TV">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="the-echo-chamber-2026" data-titolo="The Echo Chamber" data-genere="Drammatico / Sentimentale" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Rakuten TV">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="iWio7P5861g" data-titolo="The Echo Chamber">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">The Echo Chamber</h3>
         <span class="genre-badge">Drammatico / Sentimentale</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1221,10 +1243,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="klara-e-il-sole-2026" data-titolo="Klara e il sole" data-genere="Fantascienza / Drammatico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Prime Video Store|Rakuten TV">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="klara-e-il-sole-2026" data-titolo="Klara e il sole" data-genere="Fantascienza / Drammatico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Prime Video Store|Rakuten TV">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="B4QELUOlTZc" data-titolo="Klara e il sole">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Klara e il sole</h3>
         <span class="genre-badge">Fantascienza / Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1257,10 +1280,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="santiago-un-cammino-per-ricominciare-2026" data-titolo="Santiago – Un cammino per ricominciare" data-genere="Commedia/Drammatico" data-valutazione="3/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Prime Video Store">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="santiago-un-cammino-per-ricominciare-2026" data-titolo="Santiago – Un cammino per ricominciare" data-genere="Commedia/Drammatico" data-valutazione="3/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Prime Video Store">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="DYteV8r5qL8" data-titolo="Santiago – Un cammino per ricominciare">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Santiago – Un cammino per ricominciare</h3>
         <span class="genre-badge">Commedia/Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1293,10 +1317,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="the-invite-il-piacere-e-tutto-nostro-2026" data-titolo="The Invite – Il piacere è tutto nostro" data-genere="Commedia / Drammatico" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="CHILI|Prime Video Store|Rakuten TV|Apple TV Store">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="the-invite-il-piacere-e-tutto-nostro-2026" data-titolo="The Invite – Il piacere è tutto nostro" data-genere="Commedia / Drammatico" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="CHILI|Prime Video Store|Rakuten TV|Apple TV Store">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="xVn866BbWAU" data-titolo="The Invite – Il piacere è tutto nostro">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">The Invite – Il piacere è tutto nostro<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Pína, la vicina, si dice bi-curiosa e bacia Angela durante la proposta di sesso di gruppo; anche Angela ne è attratta" aria-label="Storia o dinamiche LGBT+: Pína, la vicina, si dice bi-curiosa e bacia Angela durante la proposta di sesso di gruppo; anche Angela ne è attratta">🏳️‍🌈</span></h3>
         <span class="genre-badge">Commedia / Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1329,10 +1354,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="ragione-e-sentimento-2026" data-titolo="Ragione e sentimento" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="ragione-e-sentimento-2026" data-titolo="Ragione e sentimento" data-genere="Drammatico/Sentimentale" data-valutazione="4/5" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="DKwPSComY6k" data-titolo="Ragione e sentimento">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Ragione e sentimento</h3>
         <span class="genre-badge">Drammatico/Sentimentale</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1365,10 +1391,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="naza-2026" data-titolo="Naza" data-genere="Documentario" data-valutazione="4,5/5 (stimato dalle recensioni: Time Out 5/5, The Film Stage molto positiva; Premio speciale della giuria a Venezia 2026)" data-streaming="1" data-sala="0" data-piattaforme="iWonder Full Amazon channel">
+    <article class="ticket gratis" data-gratis="1" data-piattaforme-gratis="iWonder Full Amazon channel" data-key="naza-2026" data-titolo="Naza" data-genere="Documentario" data-valutazione="4,5/5 (stimato dalle recensioni: Time Out 5/5, The Film Stage molto positiva; Premio speciale della giuria a Venezia 2026)" data-streaming="1" data-sala="0" data-piattaforme="iWonder Full Amazon channel">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="PWNvM1_kdlw" data-titolo="Naza">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Naza</h3>
         <span class="genre-badge">Documentario</span>
+        <span class="badge-gratis" title="Si vede già col tuo abbonamento o gratis: iWonder Full Amazon channel">▶ Streaming gratis</span>
         <span class="badge-manuale" title="Non viene dalla rassegna di news-cinema: l'hai scritto tu">✍️ Aggiunto a mano</span>
       </div>
       <div class="ticket-body">
@@ -1391,7 +1418,7 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In streaming in Italia"></i>Streaming</span>
           <div class="value">
-<ul class="cinema"><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.fefb659a-1dbd-4333-9473-1fd2bfb6a8b5">iWonder Full Amazon channel</a><span class="km">abbonamento</span></li></ul>
+<ul class="cinema"><li class="gratis"><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.fefb659a-1dbd-4333-9473-1fd2bfb6a8b5">iWonder Full Amazon channel</a><span class="km">abbonamento</span><span class="tag-gratis">Incluso · gratis</span></li></ul>
           </div>
         </div>
       </div>
@@ -1401,10 +1428,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="quasimodo-l-anima-di-parigi-2026" data-titolo="Quasimodo, l&#x27;anima di Parigi" data-genere="Drammatico / Storico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="Netflix">
+    <article class="ticket gratis" data-gratis="1" data-piattaforme-gratis="Netflix" data-key="quasimodo-l-anima-di-parigi-2026" data-titolo="Quasimodo, l&#x27;anima di Parigi" data-genere="Drammatico / Storico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="Netflix">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="Fbo4fQYuQxQ" data-titolo="Quasimodo, l&#x27;anima di Parigi">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Quasimodo, l&#x27;anima di Parigi</h3>
         <span class="genre-badge">Drammatico / Storico</span>
+        <span class="badge-gratis" title="Si vede già col tuo abbonamento o gratis: Netflix">▶ Streaming gratis</span>
         
       </div>
       <div class="ticket-body">
@@ -1427,7 +1455,7 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In streaming in Italia"></i>Streaming</span>
           <div class="value">
-<ul class="cinema"><li><a href="https://www.netflix.com/title/82013434">Netflix</a><span class="km">abbonamento</span></li></ul>
+<ul class="cinema"><li class="gratis"><a href="https://www.netflix.com/title/82013434">Netflix</a><span class="km">abbonamento</span><span class="tag-gratis">Incluso · gratis</span></li></ul>
           </div>
         </div>
       </div>
@@ -1437,10 +1465,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="the-social-reckoning-2026" data-titolo="The Social Reckoning" data-genere="Drammatico / Biografico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Prime Video Store|Rakuten TV">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="the-social-reckoning-2026" data-titolo="The Social Reckoning" data-genere="Drammatico / Biografico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="Apple TV Store|Prime Video Store|Rakuten TV">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="gM4LkaXwGuY" data-titolo="The Social Reckoning">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">The Social Reckoning</h3>
         <span class="genre-badge">Drammatico / Biografico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1473,10 +1502,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="verity-2026" data-titolo="Verity" data-genere="Thriller/Drammatico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="MGM Plus Amazon Channel|Prime Video|Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
+    <article class="ticket gratis" data-gratis="1" data-piattaforme-gratis="MGM Plus Amazon Channel|Prime Video" data-key="verity-2026" data-titolo="Verity" data-genere="Thriller/Drammatico" data-valutazione="Non ancora recensito" data-streaming="1" data-sala="0" data-piattaforme="MGM Plus Amazon Channel|Prime Video|Apple TV Store|CHILI|Prime Video Store|Rakuten TV">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="L6lKPY9FowE" data-titolo="Verity">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Verity</h3>
         <span class="genre-badge">Thriller/Drammatico</span>
+        <span class="badge-gratis" title="Si vede già col tuo abbonamento o gratis: MGM Plus Amazon Channel, Prime Video">▶ Streaming gratis</span>
         
       </div>
       <div class="ticket-body">
@@ -1499,7 +1529,7 @@
         <div class="row">
           <span class="label on"><i class="casella on" title="In streaming in Italia"></i>Streaming</span>
           <div class="value">
-<ul class="cinema"><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">MGM Plus Amazon Channel</a><span class="km">abbonamento</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">Prime Video</a><span class="km">abbonamento</span></li><li><a href="https://tv.apple.com/it/movie/verity/umc.cmc.x0464dtyg3c7i761fobbe4sc?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6808034868">Apple TV Store</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li><li><a href="https://it.chili.com/content/verity-2026/78abd408-a678-4aaa-bb99-9c17f803a028">CHILI</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">Prime Video Store</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/verity">Rakuten TV</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li></ul>
+<ul class="cinema"><li class="gratis"><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">MGM Plus Amazon Channel</a><span class="km">abbonamento</span><span class="tag-gratis">Incluso · gratis</span></li><li class="gratis"><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">Prime Video</a><span class="km">abbonamento</span><span class="tag-gratis">Incluso · gratis</span></li><li><a href="https://tv.apple.com/it/movie/verity/umc.cmc.x0464dtyg3c7i761fobbe4sc?at=1000l3V2&amp;ct=app_tv&amp;itscg=30200&amp;itsct=justwatch_tv&amp;playableId=tvs.sbd.9001%3A6808034868">Apple TV Store</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li><li><a href="https://it.chili.com/content/verity-2026/78abd408-a678-4aaa-bb99-9c17f803a028">CHILI</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li><li><a href="https://app.primevideo.com/detail?gti=amzn1.dv.gti.746c6f90-08b9-4af4-a7b2-5472064b00d2">Prime Video Store</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li><li><a href="https://www.rakuten.tv/it/movies/verity">Rakuten TV</a><span class="km">noleggio 3,99 € · acquisto 11,99 €</span></li></ul>
           </div>
         </div>
       </div>
@@ -1517,10 +1547,11 @@
       <span class="conteggio">19</span>
       <div class="rule"></div>
     </div>
-        <article class="ticket" data-key="follemente-capitolo-secondo-2027" data-titolo="Follemente – Capitolo Secondo" data-genere="Commedia / Sentimentale" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
+        <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="follemente-capitolo-secondo-2027" data-titolo="Follemente – Capitolo Secondo" data-genere="Commedia / Sentimentale" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="YsKwV2YvinY" data-titolo="Follemente – Capitolo Secondo">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Follemente – Capitolo Secondo</h3>
         <span class="genre-badge">Commedia / Sentimentale</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1553,10 +1584,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="la-bola-negra-2027" data-titolo="La Bola Negra" data-genere="Drammatico / Storico" data-valutazione="★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="la-bola-negra-2027" data-titolo="La Bola Negra" data-genere="Drammatico / Storico" data-valutazione="★★★★☆ 4/5 (Rotten Tomatoes 85-90%, Metacritic 86; stroncato dal New Yorker)" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="A937uODw02w" data-titolo="La Bola Negra">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">La Bola Negra<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer" aria-label="Storia o dinamiche LGBT+: Tre storie d&#x27;amore e desiderio fra uomini in tre epoche, dalla Spagna di Lorca a oggi, fra repressione e memoria queer">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico / Storico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1589,10 +1621,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="artificial-2027" data-titolo="Artificial" data-genere="Drammatico / Satira" data-valutazione="★★★☆☆ 3,5/5 (AV Club B; Screen Daily «spuntato»; Garfield lodato da tutti)" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="artificial-2027" data-titolo="Artificial" data-genere="Drammatico / Satira" data-valutazione="★★★☆☆ 3,5/5 (AV Club B; Screen Daily «spuntato»; Garfield lodato da tutti)" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="oLfGTUnwSCk" data-titolo="Artificial">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Artificial<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Sam Altman, il protagonista, è gay e nel film compare il suo compagno" aria-label="Storia o dinamiche LGBT+: Sam Altman, il protagonista, è gay e nel film compare il suo compagno">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico / Satira</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1625,10 +1658,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="coward-2027" data-titolo="Coward" data-genere="Drammatico / Guerra" data-valutazione="★★★☆☆ 3,4/5 (MYmovies 3,36 su 8 recensioni; Time Out 3/5)" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="coward-2027" data-titolo="Coward" data-genere="Drammatico / Guerra" data-valutazione="★★★☆☆ 3,4/5 (MYmovies 3,36 su 8 recensioni; Time Out 3/5)" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="wF_pSyIW8I0" data-titolo="Coward">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Coward<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Storia d&#x27;amore nascosta fra due giovani soldati, Pierre e Francis, nelle trincee della Prima guerra mondiale" aria-label="Storia o dinamiche LGBT+: Storia d&#x27;amore nascosta fra due giovani soldati, Pierre e Francis, nelle trincee della Prima guerra mondiale">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico / Guerra</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1661,10 +1695,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="7-anniversari-2027" data-titolo="7 Anniversari" data-genere="Commedia / Sentimentale" data-valutazione="★★★☆☆ 3,5/5 (Libero 7/10; esordio solido secondo la critica della Festa di Roma)" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="7-anniversari-2027" data-titolo="7 Anniversari" data-genere="Commedia / Sentimentale" data-valutazione="★★★☆☆ 3,5/5 (Libero 7/10; esordio solido secondo la critica della Festa di Roma)" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="5mVBlESw_5E" data-titolo="7 Anniversari">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">7 Anniversari</h3>
         <span class="genre-badge">Commedia / Sentimentale</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1697,10 +1732,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="scherzetto-2027" data-titolo="Scherzetto" data-genere="Drammatico / Commedia" data-valutazione="3/5 (per Bestmovie «la sorpresa italiana più bella» di Venezia; più freddo Cinefilos, 2,5)" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="scherzetto-2027" data-titolo="Scherzetto" data-genere="Drammatico / Commedia" data-valutazione="3/5 (per Bestmovie «la sorpresa italiana più bella» di Venezia; più freddo Cinefilos, 2,5)" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="7fJiyaMbjrk" data-titolo="Scherzetto">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Scherzetto</h3>
         <span class="genre-badge">Drammatico / Commedia</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1733,10 +1769,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="animal-friends-2026" data-titolo="Animal Friends" data-genere="Commedia / Animazione" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="animal-friends-2026" data-titolo="Animal Friends" data-genere="Commedia / Animazione" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="ZitJRUTKhoE" data-titolo="Animal Friends">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Animal Friends</h3>
         <span class="genre-badge">Commedia / Animazione</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1769,10 +1806,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="ink-2026" data-titolo="Ink" data-genere="Drammatico / Biografico" data-valutazione="3,5/5 (SCMP 3,5/5; recensioni in gran parte positive dopo l&#x27;apertura di Venezia 83)" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="ink-2026" data-titolo="Ink" data-genere="Drammatico / Biografico" data-valutazione="3,5/5 (SCMP 3,5/5; recensioni in gran parte positive dopo l&#x27;apertura di Venezia 83)" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="BROAzK8oP9U" data-titolo="Ink">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Ink</h3>
         <span class="genre-badge">Drammatico / Biografico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1805,10 +1843,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="artificial-2026" data-titolo="Artificial" data-genere="Drammatico / Biografico" data-valutazione="4/5 (critica entusiasta al New York Film Festival)" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="artificial-2026" data-titolo="Artificial" data-genere="Drammatico / Biografico" data-valutazione="4/5 (critica entusiasta al New York Film Festival)" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="oLfGTUnwSCk" data-titolo="Artificial">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Artificial<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Sam Altman è gay e nel film compare con il suo compagno nella tenuta di Napa" aria-label="Storia o dinamiche LGBT+: Sam Altman è gay e nel film compare con il suo compagno nella tenuta di Napa">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico / Biografico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1841,10 +1880,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="elsinore-2027" data-titolo="Elsinore" data-genere="Biografico/Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="elsinore-2027" data-titolo="Elsinore" data-genere="Biografico/Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="SzopCeFAWF0" data-titolo="Elsinore">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Elsinore<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80" aria-label="Storia o dinamiche LGBT+: Il protagonista, l&#x27;attore Ian Charleson, è gay e malato di AIDS negli anni &#x27;80">🏳️‍🌈</span></h3>
         <span class="genre-badge">Biografico/Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1877,10 +1917,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="caro-mondo-crudele-2026" data-titolo="Caro mondo crudele" data-genere="Commedia drammatica/Animazione" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="caro-mondo-crudele-2026" data-titolo="Caro mondo crudele" data-genere="Commedia drammatica/Animazione" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="bwvMjC5LYEs" data-titolo="Caro mondo crudele">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Caro mondo crudele</h3>
         <span class="genre-badge">Commedia drammatica/Animazione</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1913,10 +1954,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="nel-silenzio-delle-stanze-2026" data-titolo="Nel silenzio delle stanze" data-genere="Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="nel-silenzio-delle-stanze-2026" data-titolo="Nel silenzio delle stanze" data-genere="Drammatico" data-valutazione="4/5" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="-zHq52UJXNY" data-titolo="Nel silenzio delle stanze">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Nel silenzio delle stanze<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Fra la moglie e la domestica incinta del marito nasce, in silenzio, un legame d&#x27;amore" aria-label="Storia o dinamiche LGBT+: Fra la moglie e la domestica incinta del marito nasce, in silenzio, un legame d&#x27;amore">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1949,10 +1991,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="fatherland-2026" data-titolo="Fatherland" data-genere="Drammatico" data-valutazione="4,5/5" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="fatherland-2026" data-titolo="Fatherland" data-genere="Drammatico" data-valutazione="4,5/5" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="-I2-X9v-ogs" data-titolo="Fatherland">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Fatherland<span class="lgbt" tabindex="0" data-nota="Storia o dinamiche LGBT+: Il figlio di Thomas Mann, Klaus, è apertamente gay: il film si apre con lui e il suo suicidio pesa su tutta la storia" aria-label="Storia o dinamiche LGBT+: Il figlio di Thomas Mann, Klaus, è apertamente gay: il film si apre con lui e il suo suicidio pesa su tutta la storia">🏳️‍🌈</span></h3>
         <span class="genre-badge">Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -1985,10 +2028,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="l-uomo-giusto-2026" data-titolo="L&#x27;uomo giusto" data-genere="Thriller / Noir" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="l-uomo-giusto-2026" data-titolo="L&#x27;uomo giusto" data-genere="Thriller / Noir" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="y12PNlugi1w" data-titolo="L&#x27;uomo giusto">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">L&#x27;uomo giusto</h3>
         <span class="genre-badge">Thriller / Noir</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -2021,10 +2065,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="je-so-pazzo-2026" data-titolo="Je so&#x27; pazzo" data-genere="Biografico / Musicale / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="je-so-pazzo-2026" data-titolo="Je so&#x27; pazzo" data-genere="Biografico / Musicale / Drammatico" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="aNUOePESaek" data-titolo="Je so&#x27; pazzo">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Je so&#x27; pazzo</h3>
         <span class="genre-badge">Biografico / Musicale / Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -2057,10 +2102,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="prima-facie-2026" data-titolo="Prima Facie" data-genere="Drammatico / Legal" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="prima-facie-2026" data-titolo="Prima Facie" data-genere="Drammatico / Legal" data-valutazione="Non ancora recensito" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="tnhynwj29Ew" data-titolo="Prima Facie">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Prima Facie</h3>
         <span class="genre-badge">Drammatico / Legal</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -2093,10 +2139,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="nessun-dolore-2026" data-titolo="Nessun Dolore" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="nessun-dolore-2026" data-titolo="Nessun Dolore" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="NruSqSJN8n8" data-titolo="Nessun Dolore">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Nessun Dolore</h3>
         <span class="genre-badge">Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -2129,10 +2176,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="silent-friend-2026" data-titolo="Silent Friend" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="silent-friend-2026" data-titolo="Silent Friend" data-genere="Drammatico" data-valutazione="★★★★ ★ 4/5" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="qNXDjyDLN2A" data-titolo="Silent Friend">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Silent Friend</h3>
         <span class="genre-badge">Drammatico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -2165,10 +2213,11 @@
         <button class="pulsante pulsante--fantasma solo-locale" type="button" data-stato="scartato">Non mi interessa</button>
       </div>
     </article>
-    <article class="ticket" data-key="palestina-36-quando-tutto-ebbe-inizio-2026" data-titolo="Palestina 36 — Quando tutto ebbe inizio" data-genere="Drammatico / Storico" data-valutazione="4/5" data-streaming="0" data-sala="0" data-piattaforme="">
+    <article class="ticket" data-gratis="0" data-piattaforme-gratis="" data-key="palestina-36-quando-tutto-ebbe-inizio-2026" data-titolo="Palestina 36 — Quando tutto ebbe inizio" data-genere="Drammatico / Storico" data-valutazione="4/5" data-streaming="0" data-sala="0" data-piattaforme="">
       <div class="ticket-head"><!-- trailer:inizio --><button class="pulsante pulsante--fantasma pulsante--trailer" type="button" data-trailer="Ysaic6uBf0g" data-titolo="Palestina 36 — Quando tutto ebbe inizio">&#9654; Trailer</button><!-- trailer:fine -->
         <h3 class="ticket-title">Palestina 36 — Quando tutto ebbe inizio</h3>
         <span class="genre-badge">Drammatico / Storico</span>
+        
         
       </div>
       <div class="ticket-body">
@@ -2726,13 +2775,14 @@
     var box = document.getElementById('filtri-piattaforme');
     var schede = Array.prototype.slice.call(document.querySelectorAll('article.ticket[data-key]'));
     var sezioni = Array.prototype.slice.call(document.querySelectorAll('section[data-sezione]'));
-    var filtro = { soloStreaming: false, soloSala: false, piattaforma: '', soloTop: false, soloLgbt: false };
+    var filtro = { soloStreaming: false, soloSala: false, soloGratis: false, piattaforma: '', soloTop: false, soloLgbt: false };
 
     try {
       var salvato = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
       if (salvato) {
         filtro.soloStreaming = !!salvato.soloStreaming;
         filtro.soloSala = !!salvato.soloSala && !filtro.soloStreaming;
+        filtro.soloGratis = !!salvato.soloGratis && !filtro.soloStreaming && !filtro.soloSala;
         filtro.piattaforma = salvato.piattaforma || '';
         filtro.soloTop = !!salvato.soloTop;
         filtro.soloLgbt = !!salvato.soloLgbt;
@@ -2773,7 +2823,8 @@
     if (pagina && primaSezione) { pagina.insertBefore(vuotoSpeciale, primaSezione); }
 
     function piattaformeDi(scheda) {
-      return (scheda.getAttribute('data-piattaforme') || '').split('|').filter(Boolean);
+      var attr = filtro.soloGratis ? 'data-piattaforme-gratis' : 'data-piattaforme';
+      return (scheda.getAttribute(attr) || '').split('|').filter(Boolean);
     }
 
     function attive() {
@@ -2790,7 +2841,7 @@
     function disegnaPiattaforme() {
       var conteggi = {};
       attive().forEach(function (s) {
-        if (s.getAttribute('data-streaming') !== '1') { return; }
+        if (s.getAttribute(filtro.soloGratis ? 'data-gratis' : 'data-streaming') !== '1') { return; }
         piattaformeDi(s).forEach(function (p) { conteggi[p] = (conteggi[p] || 0) + 1; });
       });
       var nomi = Object.keys(conteggi).sort(function (a, b) {
@@ -2815,13 +2866,17 @@
         }
         box.appendChild(chip);
       });
-      box.hidden = !filtro.soloStreaming;
+      box.hidden = !(filtro.soloStreaming || filtro.soloGratis);
     }
 
     function passa(scheda) {
       if (filtro.soloTop && !eTop(scheda)) { return false; }
       if (filtro.soloLgbt && !eLgbt(scheda)) { return false; }
       if (filtro.soloSala) { return scheda.getAttribute('data-sala') === '1'; }
+      if (filtro.soloGratis) {
+        if (scheda.getAttribute('data-gratis') !== '1') { return false; }
+        return !filtro.piattaforma || piattaformeDi(scheda).indexOf(filtro.piattaforma) >= 0;
+      }
       if (!filtro.soloStreaming) { return true; }
       if (scheda.getAttribute('data-streaming') !== '1') { return false; }
       return !filtro.piattaforma || piattaformeDi(scheda).indexOf(filtro.piattaforma) >= 0;
@@ -2856,9 +2911,13 @@
 
       Array.prototype.forEach.call(document.querySelectorAll('[data-filtro]'), function (b) {
         var v = b.getAttribute('data-filtro');
-        var acceso = v === 'streaming' ? filtro.soloStreaming : (v === 'sala' ? filtro.soloSala : !filtro.soloStreaming && !filtro.soloSala);
+        var acceso = v === 'streaming' ? filtro.soloStreaming : (v === 'sala' ? filtro.soloSala : (v === 'gratis' ? filtro.soloGratis : !filtro.soloStreaming && !filtro.soloSala && !filtro.soloGratis));
         b.setAttribute('aria-pressed', String(acceso));
       });
+
+      var nGratis = attive().filter(function (s) { return s.getAttribute('data-gratis') === '1'; }).length;
+      var cGratis = document.getElementById('n-gratis');
+      if (cGratis) { cGratis.textContent = nGratis; }
 
       schede.forEach(function (s) { s.classList.toggle('filtrata', !passa(s)); });
 
@@ -2868,7 +2927,7 @@
         var conteggio = sezione.querySelector('.conteggio');
         var nota = sezione.querySelector('.vuoto-filtro');
 
-        if (!filtro.soloStreaming && !filtro.soloSala && !speciali) {
+        if (!filtro.soloStreaming && !filtro.soloSala && !filtro.soloGratis && !speciali) {
           sezione.hidden = false;
           if (conteggio) { conteggio.textContent = conteggio.getAttribute('data-originale'); }
           if (nota) { nota.hidden = true; }
@@ -2880,8 +2939,8 @@
         if (conteggio) { conteggio.textContent = String(visibili); }
 
         if (nome === 'archiviati') { sezione.hidden = true; return; }
-        if (nome === 'in-arrivo' && (filtro.soloStreaming || filtro.soloSala)) { sezione.hidden = true; return; }
-        if (filtro.soloSala || speciali || nome === 'in-sala' || nome === 'in-arrivo') {
+        if (nome === 'in-arrivo' && (filtro.soloStreaming || filtro.soloSala || filtro.soloGratis)) { sezione.hidden = true; return; }
+        if (filtro.soloSala || filtro.soloGratis || speciali || nome === 'in-sala' || nome === 'in-arrivo') {
           // Con TOP o LGBT+ acceso le sezioni vuote spariscono: il messaggio generale dice se non resta niente.
           sezione.hidden = visibili === 0;
           if (nota) { nota.hidden = true; }
@@ -2906,12 +2965,13 @@
         }
       });
 
-      if ((speciali || filtro.soloSala) && totaleVisibili === 0) {
+      if ((speciali || filtro.soloSala || filtro.soloGratis) && totaleVisibili === 0) {
         var cosa = [];
         if (filtro.soloTop) { cosa.push('segnato ★ TOP'); }
         if (filtro.soloLgbt) { cosa.push('con 🏳️‍🌈'); }
         vuotoSpeciale.textContent = 'Nessun film della watchlist ' + cosa.join(' e ')
           + (filtro.soloSala ? ' è in sala a Roma' : '')
+          + (filtro.soloGratis ? ' si vede in streaming gratis (abbonamento o gratuito)' + (filtro.piattaforma ? ' su ' + filtro.piattaforma : '') : '')
           + (filtro.soloStreaming ? ' è in streaming' + (filtro.piattaforma ? ' su ' + filtro.piattaforma : '') : '')
           + (filtro.soloTop ? '. Premi ☆ TOP su un film, qui o nella rassegna, per ritrovarlo qui.' : '.');
         vuotoSpeciale.hidden = false;
@@ -2955,7 +3015,9 @@
       if (bottone) {
         filtro.soloStreaming = bottone.getAttribute('data-filtro') === 'streaming';
         filtro.soloSala = bottone.getAttribute('data-filtro') === 'sala';
-        if (!filtro.soloStreaming) { filtro.piattaforma = ''; }
+        filtro.soloGratis = bottone.getAttribute('data-filtro') === 'gratis';
+        if (!filtro.soloStreaming && !filtro.soloGratis) { filtro.piattaforma = ''; }
+        else { filtro.piattaforma = ''; }
       } else if (chip) {
         filtro.piattaforma = chip.getAttribute('data-piattaforma');
       } else if (!evento.target.closest('[data-stato]')) {
